@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prezzi · LMSoftique</title>
+<meta name="description" content="I prezzi di LMSoftique per siti web, e-commerce e app per negozi, con i lavori che abbiamo fatto.">
+<link rel="icon" href="media/logo-mark.jpg">
+<meta property="og:title" content="Prezzi · LMSoftique">
+<meta property="og:description" content="Siti web, e-commerce e app per negozi: i nostri prezzi e i lavori che abbiamo fatto.">
+<meta property="og:image" content="https://lmsoftique.it/media/logo-full.jpg">
+<meta property="og:url" content="https://lmsoftique.it/prezzi">
+<meta name="theme-color" content="#04060c">
+<link rel="canonical" href="https://lmsoftique.it/prezzi">
+<link rel="preload" href="fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Stessi font, colori e componenti di index.html */
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/unbounded-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/unbounded-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/unbounded-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/manrope-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/manrope-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/manrope-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/manrope-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --ink:#04060c;--panel:#0b1020;--line:#1a2340;--ice:#e9eef8;--steel:#8e99b3;--volt:#2a7bff;--glow:#7fd0ff;
+  --display:'Unbounded','Arial Black',system-ui,sans-serif;
+  --body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--ice);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+
+/* barra (come index) */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--ink) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:38px;height:38px;mix-blend-mode:screen}
+.brand b{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.02em}
+.bar nav{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.bar nav a{text-decoration:none;font-size:14px;color:var(--steel)}
+.bar nav a:hover{color:var(--ice)}
+@media (max-width:560px){.bar nav a:not(.cta){display:none}}
+.cta{color:var(--ice)!important;border:1px solid var(--volt);padding:7px 14px;border-radius:999px}
+
+/* intro (come index) */
+.intro{position:relative;padding-block:clamp(40px,8vw,96px) clamp(32px,6vw,64px);overflow:hidden}
+.intro::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;max-width:900px;max-height:900px;background:radial-gradient(closest-side,color-mix(in srgb,var(--volt) 35%,transparent),transparent 70%);pointer-events:none}
+.intro .wrap{position:relative}
+.intro h1{font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,6.2vw,4.4rem);line-height:1.04;letter-spacing:-.03em;margin:16px 0 20px;text-wrap:balance;max-width:16ch}
+.intro h1 em{font-style:normal;background:linear-gradient(90deg,var(--ice),var(--glow) 55%,var(--volt));-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p.lead{max-width:52ch;color:var(--steel);font-size:clamp(1.02rem,1.6vw,1.18rem);margin:0}
+
+/* pulsanti (come index) */
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:26px}
+.btn{display:inline-block;text-decoration:none;font:600 15px var(--body);color:var(--ink);background:var(--ice);border:0;border-radius:999px;padding:13px 20px;cursor:pointer}
+.btn:hover{background:var(--glow)}
+.ig{display:inline-flex;align-items:center;gap:12px;padding:12px 20px 12px 16px;border:1px solid var(--line);border-radius:999px;color:var(--ice);text-decoration:none;font:600 15px var(--body);background:var(--panel);transition:border-color .2s}
+.ig:hover{border-color:var(--volt)}.ig svg{color:var(--glow)}
+.alt{color:var(--steel);font-size:14px;margin:14px 0 0}
+.alt b{color:var(--ice);font-weight:600;user-select:all}
+
+/* sezioni (come index) */
+section.block{padding-block:clamp(36px,6vw,80px);border-top:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px 40px;flex-wrap:wrap;margin-bottom:clamp(20px,3.5vw,40px)}
+.head h2{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,3.6vw,2.4rem);letter-spacing:-.02em;line-height:1.1;margin:8px 0 0;text-wrap:balance}
+.head p{max-width:46ch;color:var(--steel);margin:0}
+
+/* listino */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,24px);align-items:start}
+.plans.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:960px){.plans{grid-template-columns:1fr}.plans.two{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.4vw,26px);display:flex;flex-direction:column;gap:14px;min-width:0}
+.card h3{font-family:var(--display);font-weight:600;font-size:1.2rem;letter-spacing:-.01em;margin:0;line-height:1.25}
+.card p{margin:0;color:var(--steel);font-size:15px}
+.price{font-family:var(--display);font-weight:800;font-size:clamp(2rem,6vw,2.6rem);letter-spacing:-.03em;line-height:1;color:var(--ice)}
+.price small{font-family:var(--body);font-weight:600;font-size:15px;letter-spacing:0;color:var(--steel);margin-right:6px}
+.price .per{font-family:var(--body);font-weight:600;font-size:15px;letter-spacing:0;color:var(--steel);margin-left:6px}
+.card.extra{border-style:dashed}
+.card.extra .price{font-size:clamp(1.6rem,5vw,2rem)}
+
+/* lavoro vero dentro la card */
+.example{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.example .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.example b{font-family:var(--display);font-weight:600;font-size:15px}
+.screen{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--ink)}
+.screen .top{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--line)}
+.screen .top i{width:7px;height:7px;border-radius:50%;background:var(--line);display:block}
+.screen .top span{flex:1;min-width:0;font-family:var(--mono);font-size:10.5px;color:var(--steel);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;padding-right:30px}
+.screen video{display:block;width:100%;max-width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--panel)}
+.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+.s-live{color:#4fe3a0}.s-wip{color:#ffc56b}
+.go{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:15px;border-bottom:1.5px solid var(--volt);padding-bottom:2px;align-self:flex-start}
+.go:hover{color:var(--glow)}
+
+/* blocchi di testo (condizioni) */
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+@media (max-width:820px){.terms{grid-template-columns:1fr}}
+.terms > div{background:var(--ink);padding:clamp(18px,2.4vw,26px);display:flex;flex-direction:column;gap:10px;min-width:0}
+.terms h3{font-family:var(--display);font-weight:600;font-size:1.05rem;margin:0}
+.terms ul{margin:0;padding-left:18px;color:var(--steel);font-size:15px;display:flex;flex-direction:column;gap:8px}
+.terms li strong{color:var(--ice);font-weight:600}
+.terms p{margin:0;color:var(--steel);font-size:15px}
+
+.manage{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(18px,3vw,32px);align-items:start}
+@media (max-width:820px){.manage{grid-template-columns:1fr}}
+.manage .card .price{font-size:clamp(2.4rem,8vw,3.2rem)}
+.yearly{font-size:15px;color:var(--steel);margin:0}
+.yearly strong{color:var(--ice)}
+
+.promo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;background:linear-gradient(120deg,color-mix(in srgb,var(--volt) 22%,var(--panel)),var(--panel) 70%);border:1px solid color-mix(in srgb,var(--volt) 45%,var(--line));border-radius:18px;padding:clamp(20px,3vw,32px)}
+.promo .price{font-size:clamp(2.2rem,7vw,3rem)}
+.promo p{margin:6px 0 0;color:var(--steel);max-width:52ch}
+
+.closing h2{font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,6vw,3.6rem);letter-spacing:-.035em;line-height:1.02;margin:10px 0 0;text-wrap:balance;max-width:18ch}
+.fine{color:var(--steel);font-size:14px;margin:clamp(18px,3vw,28px) 0 0;max-width:70ch}
+
+footer{border-top:1px solid var(--line);padding-block:26px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--steel);font-size:14px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="media/logo-mark.jpg" alt=""><b>LMSoftique</b></a>
+    <nav aria-label="Sezioni">
+      <a href="./#lavori">Lavori</a>
+      <a href="#app">App</a>
+      <a href="#gestione">Gestione</a>
+      <a class="cta" href="#preventivo">Chiedi un preventivo</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap">
+      <span class="mono">Prezzi</span>
+      <h1>Quanto costa il tuo <em>sito</em> o la tua <em>app</em>.</h1>
+      <p class="lead">I nostri prezzi, tutti in una pagina. Accanto a ogni voce trovi un lavoro vero che abbiamo fatto di quel tipo.</p>
+      <div class="actions">
+        <a class="btn" href="mailto:info@lmsoftique.it?subject=Richiesta%20preventivo&amp;body=Ciao%2C%20vorrei%20un%20preventivo%20per%3A%20">Chiedi un preventivo</a>
+        <a class="ig" href="https://www.instagram.com/lmsoftique/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          <span>Seguici su Instagram</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="siti">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="mono">01 · Siti web</span><h2>Siti web</h2></div>
+      </div>
+      <div class="plans">
+        <article class="card">
+          <h3>Sito vetrina</h3>
+          <div class="price">790 €</div>
+          <p>Il sito per presentare la tua attività e farti contattare.</p>
+          <div class="example">
+            <div class="row"><b>Miosotis Fiori</b><span class="status s-live">Online</span></div>
+            <div class="screen">
+              <div class="top"><i></i><i></i><i></i><span>miosotisdronero.it</span></div>
+              <video src="media/miosotis.mp4" poster="media/miosotis.jpg" muted loop playsinline preload="none" aria-label="Il sito di Miosotis Fiori che scorre"></video>
+            </div>
+            <a class="go" href="https://miosotisdronero.it/" target="_blank" rel="noopener">Visita il sito ↗</a>
+          </div>
+          <div class="example">
+            <div class="row"><b>DirkTattoo</b><span class="status s-wip">In lavorazione</span></div>
+            <div class="screen">
+              <div class="top"><i></i><i></i><i></i><span>dirktattoo · anteprima</span></div>
+              <video src="media/dirktattoo.mp4" poster="media/dirktattoo.jpg" muted loop playsinline preload="none" aria-label="Anteprima del sito di DirkTattoo che scorre"></video>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Sito con prenotazioni o catalogo</h3>
+          <div class="price">1.190 €</div>
+          <p>Il sito con le richieste di appuntamento o con i tuoi prodotti in catalogo.</p>
+          <div class="example">
+            <div class="row"><b>Nonsolombra</b><span class="status s-live">Online</span></div>
+            <div class="screen">
+              <div class="top"><i></i><i></i><i></i><span>nonsolombra.eu</span></div>
+              <video src="media/nonsolombra.mp4" poster="media/nonsolombra.jpg" muted loop playsinline preload="none" aria-label="Il sito di Nonsolombra che scorre"></video>
+            </div>
+            <a class="go" href="https://nonsolombra.eu/" target="_blank" rel="noopener">Visita il sito ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>E-commerce</h3>
+          <div class="price"><small>da</small>1.690 €</div>
+          <p>Il negozio online per vendere i tuoi prodotti.</p>
+          <div class="example">
+            <div class="row"><b>Ottocento</b><span class="status s-wip">In lavorazione</span></div>
+            <div class="screen">
+              <div class="top"><i></i><i></i><i></i><span>ottocento · anteprima</span></div>
+              <video src="media/ottocento.mp4" poster="media/ottocento.jpg" muted loop playsinline preload="none" aria-label="Anteprima del sito Ottocento che scorre"></video>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="app">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="mono">02 · App per negozi</span><h2>App per negozi</h2></div>
+        <p>L'app del tuo negozio, per iPhone e Android.</p>
+      </div>
+      <div class="plans two">
+        <article class="card">
+          <h3>App completa</h3>
+          <div class="price">1.690 €</div>
+          <p>iPhone e Android.</p>
+        </article>
+        <article class="card">
+          <h3>App + sito nello stesso stile</h3>
+          <div class="price">1.990 €</div>
+          <p>L'app e il sito fatti insieme, con la stessa grafica.</p>
+        </article>
+      </div>
+      <article class="card extra" style="margin-top:clamp(16px,2.4vw,24px)">
+        <span class="mono">Extra</span>
+        <h3>Statistiche dell'app</h3>
+        <div class="price"><small>+</small>100 €<span class="per">una volta sola</span></div>
+        <p>Hai accesso a una pagina sempre aggiornata con quante persone usano l'app, i prodotti più guardati e quanti mettono nel carrello.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="store">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="mono">03 · App Store e Google Play</span><h2>Pubblicazione dell'app</h2></div>
+      </div>
+      <div class="terms">
+        <div>
+          <h3>L'app è tua</h3>
+          <ul>
+            <li>L'app è pubblicata <strong>a nome della tua attività</strong> e resta tua.</li>
+            <li>Gli account sviluppatore li apri tu e ci aggiungi come sviluppatori. <strong>Ti guidiamo noi</strong> passo passo.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Costi degli store</h3>
+          <p>Li paghi tu direttamente ad Apple e Google:</p>
+          <ul>
+            <li><strong>Apple:</strong> 99 € all'anno</li>
+            <li><strong>Google:</strong> 25 $ una volta sola</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="pagamento">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="mono">04 · Pagamento</span><h2>Come si paga</h2></div>
+      </div>
+      <div class="terms">
+        <div>
+          <h3>Metà alla conferma</h3>
+          <p>Metà del prezzo come acconto quando confermi il lavoro.</p>
+        </div>
+        <div>
+          <h3>Il resto a lavoro online</h3>
+          <p>L'altra metà quando il sito o l'app sono online.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="gestione">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="mono">05 · Gestione mensile</span><h2>Gestione</h2></div>
+        <p>Non serve a riparare l'app: serve a tenerla aggiornata e a farla lavorare per il tuo negozio.</p>
+      </div>
+      <div class="manage">
+        <article class="card">
+          <div class="price">29 €<span class="per">al mese</span></div>
+          <p>Durata minima 12 mesi.</p>
+          <p class="yearly">Pagando l'anno in anticipo: <strong>290 €</strong> invece di 348 €.</p>
+        </article>
+        <div class="terms" style="grid-template-columns:1fr">
+          <div>
+            <h3>Cosa include</h3>
+            <ul>
+              <li>Gli <strong>aggiornamenti che Apple e Google richiedono ogni anno</strong> per restare negli store.</li>
+              <li>Le <strong>modifiche del mese</strong>: nuovi prodotti, promozioni, notifiche per saldi e Black Friday.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Senza gestione</h3>
+            <p>Aggiornamenti e modifiche si pagano a parte, uno per uno.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="sconto">
+    <div class="wrap">
+      <div class="promo">
+        <div>
+          <span class="mono">06 · Presentaci un'attività</span>
+          <div class="price" style="margin-top:10px">−200 €</div>
+          <p>Se ci presenti un'attività che poi lavora con noi, hai 200 € di sconto. Valido fino a marzo 2027.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block closing" id="preventivo">
+    <div class="wrap">
+      <span class="mono">Preventivo</span>
+      <h2>Dicci cosa ti serve.</h2>
+      <div class="actions">
+        <a class="btn" href="mailto:info@lmsoftique.it?subject=Richiesta%20preventivo&amp;body=Ciao%2C%20vorrei%20un%20preventivo%20per%3A%20">Chiedi un preventivo</a>
+        <a class="ig" href="https://www.instagram.com/lmsoftique/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          <span>Seguici su Instagram</span>
+        </a>
+      </div>
+      <p class="alt">Oppure scrivici a <b>info@lmsoftique.it</b></p>
+      <p class="fine">Prezzi finali: IVA non applicata (regime forfettario).</p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>LMSoftique di Emiliano Mancini · P.IVA 04234810044 · <a href="https://www.instagram.com/lmsoftique/" target="_blank" rel="noopener" style="color:inherit">Instagram</a> · <a href="privacy.html" style="color:inherit">Privacy e cookie</a></span><span><a href="./" style="color:inherit">lmsoftique.it</a></span></div></footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vids=[].slice.call(document.querySelectorAll('video'));
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      var v=e.target; if(e.isIntersecting){var p=v.play(); if(p&&p.catch)p.catch(function(){});} else v.pause();
+    })},{threshold:.35});
+    vids.forEach(function(v){io.observe(v)});
+  }
+})();
+</script>
+</body>
+</html>
