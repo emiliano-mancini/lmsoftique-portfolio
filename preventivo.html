@@ -136,7 +136,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 .form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);display:grid;gap:18px;max-width:720px}
 .field{display:grid;gap:8px;min-width:0}
 .field label,.field legend{font-weight:600;font-size:15px;color:var(--ice);padding:0}
-.field .hint{font-size:13.5px;color:var(--steel);margin:0}
+.field .hint{font-size:13px;line-height:1.5;color:var(--steel);margin:0}
 .opt{color:var(--steel);font-weight:500}
 .form input[type=text],.form input[type=email],.form input[type=tel],.form select,.form textarea{width:100%;font:16px/1.5 var(--body);color:var(--ice);background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;appearance:none;-webkit-appearance:none}
 .form select{background-image:linear-gradient(45deg,transparent 50%,var(--steel) 50%),linear-gradient(135deg,var(--steel) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
@@ -218,17 +218,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
         </div>
         <div class="field">
           <label for="f-msg">Raccontaci il progetto</label>
-          <p class="hint" id="f-msg-hint">Abbiamo scritto le domande che ci servono: rispondi sotto ognuna.</p>
-          <textarea id="f-msg" name="Messaggio" aria-describedby="f-msg-hint" required>Che attività hai e cosa vendi:
-
-Hai già un sito? Se sì, l'indirizzo:
-
-Cosa vuoi che faccia il nuovo sito o la nuova app:
-
-Hai già foto, logo e testi?
-
-Altro da dirci:
-</textarea>
+          <p class="hint" id="f-msg-hint">Per esempio: che attività hai, se hai già un sito (mettici il link), cosa vuoi che faccia il nuovo sito o l'app e se hai già foto, logo e testi.</p>
+          <textarea id="f-msg" name="Messaggio" aria-describedby="f-msg-hint" required></textarea>
         </div>
         <label class="check" for="f-privacy"><input type="checkbox" id="f-privacy" name="Privacy" value="Accettata" required><span>Ho letto l'<a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a> e accetto che usiate questi dati per rispondermi.</span></label>
         <p class="err" id="f-err" role="alert"></p>
