@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MERIDIANA AUTO · App demo di LMSoftique</title>
+<meta name="description" content="App demo per una concessionaria di usato inventata: catalogo con filtri, scheda auto, stima indicativa della rata e prenotazione del test drive. Realizzata da LMSoftique.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#101318">
+<style>
+@font-face{font-family:'Space Grotesk';font-weight:500;font-display:swap;src:url(../../fonts/space-grotesk-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-weight:700;font-display:swap;src:url(../../fonts/space-grotesk-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(../../fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:500;font-display:swap;src:url(../../fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(../../fonts/inter-latin-600-normal.woff2) format('woff2')}
+:root{--bg:#101318;--card:#181c23;--line:#262b35;--txt:#F4F5F7;--mute:#8b93a3;--blue:#326BFF;
+  --h:'Space Grotesk',system-ui,sans-serif;--b:'Inter',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:#090b0e;color:var(--txt);font:15px/1.5 var(--b);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+.stage{min-height:100%;display:flex;align-items:center;justify-content:center;gap:64px}
+.device{position:relative;width:100vw;height:100vh;height:100dvh;background:var(--bg);overflow:hidden}
+.side{display:none}
+@media (min-width:760px){
+  .stage{padding:32px}
+  .device{width:390px;height:min(844px,calc(100vh - 64px));border-radius:46px;box-shadow:0 0 0 10px #000,0 0 0 11px #2a2f38,0 40px 90px -30px rgba(50,107,255,.45)}
+  .side{display:block;max-width:340px}
+}
+.side small{font:500 12px/1 var(--b);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.side h1{font:700 54px/.95 var(--h);letter-spacing:-.03em;margin:14px 0 18px}
+.side h1 span{color:var(--blue)}
+.side p{color:var(--mute);margin-bottom:22px}
+.side a{display:inline-block;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;padding:13px 22px;border-radius:12px}
+.side a.ghost{background:none;color:var(--txt);padding:13px 4px;margin-left:10px;text-decoration:underline;text-underline-offset:4px}
+.view{position:absolute;inset:0;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top)) 0 100px;scrollbar-width:none;display:none}
+.view::-webkit-scrollbar{display:none}
+.view.on{display:block}
+.pad{padding:0 18px}
+.brand{display:flex;align-items:center;justify-content:space-between;padding:6px 18px 0}
+.logo{display:flex;align-items:center;gap:8px;font:700 15px/1 var(--h);letter-spacing:.14em}
+.logo svg{display:block}
+.demo{font-size:10.5px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+.hello{font:700 36px/1.02 var(--h);letter-spacing:-.03em;margin:22px 0 6px}
+.sub{color:var(--mute);font-size:14px}
+.search{display:flex;align-items:center;gap:10px;margin:18px 18px 0;padding:13px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--mute);font-size:14px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:14px 18px 6px;scrollbar-width:none;position:sticky;top:-17px;background:var(--bg);z-index:3}
+.filters::-webkit-scrollbar{display:none}
+.f{flex:none;padding:8px 14px;border-radius:10px;border:1px solid var(--line);font-size:13.5px;font-weight:500;color:var(--mute)}
+.f.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.count{padding:10px 18px 2px;font-size:12.5px;color:var(--mute)}
+.car{position:relative;display:block;width:calc(100% - 36px);margin:12px 18px 0;text-align:left;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.car img{width:100%;aspect-ratio:16/10;object-fit:cover;filter:saturate(.9) contrast(1.05)}
+.car .ph{position:relative}.car .ph::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,rgba(16,19,24,.55))}
+.car .i{padding:12px 14px 14px}
+.car h3{font:700 19px/1.15 var(--h);letter-spacing:-.01em}
+.car .v{font-size:12.5px;color:var(--mute)}
+.specs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px}
+.specs span{font-size:12px;padding:4px 8px;border-radius:6px;background:#202530;color:#c6ccd8}
+.car .pr{display:flex;align-items:end;justify-content:space-between}
+.car .pr b{font:700 24px/1 var(--h)}
+.car .pr small{color:var(--mute);font-size:12px}
+.heart{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(16,19,24,.7);backdrop-filter:blur(6px);z-index:2}
+.heart.on svg{fill:#ff4d6d;stroke:#ff4d6d}
+.tagnew{position:absolute;top:12px;left:12px;font-size:11px;font-weight:600;background:var(--blue);color:#fff;border-radius:6px;padding:4px 8px}
+.credit{color:#4b5262;font-size:11px;text-align:center;padding:24px 18px 0}
+/* scheda */
+.det{position:absolute;inset:0;z-index:20;background:var(--bg);transform:translateY(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);overflow-y:auto;padding-bottom:120px;scrollbar-width:none}
+.det::-webkit-scrollbar{display:none}
+.det.on{transform:none}
+.gal{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track div{flex:none;width:100%;aspect-ratio:4/3.3;scroll-snap-align:start;overflow:hidden}
+.track img{width:100%;height:100%;object-fit:cover}
+.dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.4);transition:.3s}
+.dots i.on{width:18px;background:#fff}
+.close{position:absolute;top:calc(14px + env(safe-area-inset-top));left:14px;z-index:3;width:40px;height:40px;border-radius:50%;background:rgba(16,19,24,.7);display:grid;place-items:center;backdrop-filter:blur(6px)}
+.det h2{font:700 27px/1.1 var(--h);letter-spacing:-.02em;margin:18px 18px 2px}
+.det .price{display:flex;align-items:baseline;gap:10px;margin:8px 18px 0}
+.det .price b{font:700 32px/1 var(--h)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px}
+.grid div{padding:11px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.grid small{display:block;font-size:11px;color:var(--mute)}
+.grid b{font:600 14px/1.3 var(--b)}
+.box{margin:0 18px 14px;padding:18px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.box h4{font:700 17px/1 var(--h);margin-bottom:4px}
+.box .lab{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:16px}
+.box .lab b{color:var(--txt)}
+input[type=range]{width:100%;margin:10px 0 2px;accent-color:var(--blue);height:24px}
+.durs{display:flex;gap:8px;margin-top:8px}
+.durs button{flex:1;padding:10px 0;border-radius:10px;border:1px solid var(--line);font-weight:600;font-size:14px}
+.durs button.on{border-color:var(--blue);background:rgba(50,107,255,.14)}
+.est{margin-top:16px;padding:14px;border-radius:14px;background:#0c0f14;border:1px dashed #33405c;display:flex;justify-content:space-between;align-items:center}
+.est b{font:700 24px/1 var(--h);color:#8fb0ff;white-space:nowrap}
+.est small{font-size:11.5px;color:var(--mute);max-width:150px}
+.fine{font-size:11.5px;color:var(--mute);margin-top:10px}
+.cta{position:absolute;left:16px;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:35;padding:17px;border-radius:14px;background:var(--blue);color:#fff;font-weight:600;text-align:center;font-size:15.5px;box-shadow:0 14px 30px -12px rgba(50,107,255,.7);display:none}
+.cta.on{display:block}
+.cta[disabled]{background:#2a3040;color:#7a8296;box-shadow:none}
+/* test drive */
+.td{position:absolute;inset:0;z-index:30;background:var(--bg);transform:translateX(100%);transition:transform .38s cubic-bezier(.2,.8,.2,1);overflow-y:auto;padding:calc(16px + env(safe-area-inset-top)) 18px 120px;scrollbar-width:none}
+.td.on{transform:none}
+.td .hd{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.back{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center}
+.mini{display:flex;gap:12px;align-items:center;padding:10px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.mini img{width:84px;height:60px;border-radius:10px;object-fit:cover}
+.mini b{font:700 15px/1.2 var(--h);display:block}
+.q{font:700 22px/1.1 var(--h);margin:22px 0 10px}
+.days{display:flex;gap:8px;overflow-x:auto;margin:0 -18px;padding:0 18px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;width:60px;padding:10px 0;border-radius:12px;border:1px solid var(--line);text-align:center}
+.day small{display:block;font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.day b{font:700 22px/1.2 var(--h)}
+.day.on{background:var(--blue);border-color:var(--blue)}.day.on small{color:#dbe5ff}
+.day.closed{opacity:.35;pointer-events:none}
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tm{padding:11px 0;border-radius:10px;border:1px solid var(--line);font-weight:600;font-size:14px;text-align:center}
+.tm.on{background:var(--txt);color:var(--bg);border-color:var(--txt)}
+.tm.off{opacity:.3;text-decoration:line-through;pointer-events:none}
+.fields{display:grid;gap:8px}
+.fld{padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.fld small{display:block;font-size:11px;color:var(--mute)}
+.chk{display:flex;gap:10px;align-items:center;font-size:13.5px;color:#c6ccd8;margin-top:12px;text-align:left}
+.chk i{width:22px;height:22px;border-radius:6px;border:1.5px solid #4a5263;display:grid;place-items:center;flex:none}
+.chk.on i{background:var(--blue);border-color:var(--blue)}
+.chk i svg{opacity:0}.chk.on i svg{opacity:1}
+.sent{position:absolute;inset:0;z-index:40;background:radial-gradient(120% 70% at 50% 0%,#1b2a55,var(--bg) 60%);display:flex;flex-direction:column;justify-content:center;padding:28px;opacity:0;pointer-events:none;transition:opacity .45s}
+.sent.on{opacity:1;pointer-events:auto}
+.sent .ic{width:64px;height:64px;border-radius:18px;background:var(--blue);display:grid;place-items:center;margin-bottom:24px}
+.sent h2{font:700 34px/1.05 var(--h);letter-spacing:-.02em;margin-bottom:10px}
+.sent .tk{margin:24px 0;padding:16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.sent .tk div{display:flex;justify-content:space-between;padding:7px 0;font-size:14px}
+.sent .tk span{color:var(--mute)}
+.sent button{padding:15px;border-radius:14px;background:var(--txt);color:var(--bg);font-weight:600}
+/* altre viste */
+.appt{margin:14px 18px 0;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.appt img{width:80px;height:60px;border-radius:10px;object-fit:cover}
+.appt b{font:700 15px/1.2 var(--h);display:block}
+.appt .st{margin-left:auto;font-size:11px;font-weight:600;color:#ffb648;border:1px solid #5a4422;border-radius:6px;padding:4px 7px;white-space:nowrap}
+.empty{color:var(--mute);padding:40px 18px;text-align:center}
+.list button{display:flex;justify-content:space-between;width:100%;padding:16px 0;border-bottom:1px solid var(--line);text-align:left}
+.list em{font-style:normal;color:var(--mute)}
+.nav{position:absolute;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:space-around;padding:12px 10px calc(14px + env(safe-area-inset-bottom));background:rgba(16,19,24,.93);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.nav button{width:52px;height:40px;display:grid;place-items:center;border-radius:12px;color:#5b6375;position:relative}
+.nav button.on{color:#fff;background:rgba(50,107,255,.18)}
+.nav i{position:absolute;top:2px;right:8px;min-width:16px;height:16px;border-radius:8px;background:#ff4d6d;color:#fff;font:600 10px/16px var(--b);font-style:normal;text-align:center;display:none}
+.toast{position:absolute;left:50%;top:calc(18px + env(safe-area-inset-top));z-index:50;transform:translate(-50%,-20px);opacity:0;background:var(--txt);color:var(--bg);font-weight:600;font-size:13.5px;padding:10px 16px;border-radius:10px;transition:.3s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <aside class="side">
+    <small>App demo · LMSoftique</small>
+    <h1>Meridiana <span>Auto</span></h1>
+    <p>Una concessionaria di usato inventata da noi per farti provare l'app: catalogo con filtri, scheda con le foto, stima indicativa della rata e test drive prenotato in pochi tocchi. Le auto sono foto di esempio, prezzi e richieste sono simulati.</p>
+    <a href="https://lmsoftique.it/preventivo">Voglio un'app così</a><a class="ghost" href="https://lmsoftique.it/#app">Altre app</a>
+  </aside>
+
+  <div class="device">
+    <section class="view on" id="v-cat">
+      <div class="brand"><div class="logo"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="11.5" stroke="#326BFF" stroke-width="2"/><path d="M13 1.5v23" stroke="#F4F5F7" stroke-width="2"/><path d="M4 17.5c3-2.4 6-3.5 9-3.5s6 1.1 9 3.5" stroke="#326BFF" stroke-width="2" stroke-linecap="round"/></svg>MERIDIANA AUTO</div><span class="demo">Demo · attività inventata</span></div>
+      <div class="pad"><h2 class="hello">Trova la tua<br>prossima auto.</h2><p class="sub">Usato selezionato multimarca, garantito 12 mesi.</p></div>
+      <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Marca, modello, alimentazione…</div>
+      <nav class="filters" aria-label="Filtri">
+        <button class="f on" data-f="all">Tutte</button><button class="f" data-f="suv">SUV</button><button class="f" data-f="ber">Berline</button><button class="f" data-f="comp">Compatte</button><button class="f" data-f="sport">Sportive</button><button class="f" data-f="20k">Sotto 20.000 €</button><button class="f" data-f="Diesel">Diesel</button><button class="f" data-f="Benzina">Benzina</button><button class="f" data-f="km">Meno di 80.000 km</button>
+      </nav>
+      <p class="count" id="count"></p>
+      <div id="cars"></div>
+      <p class="credit">Foto: Pixabay · Prezzi e auto di esempio · App dimostrativa realizzata da LMSoftique</p>
+    </section>
+
+    <section class="view" id="v-fav">
+      <div class="brand"><div class="logo"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="11.5" stroke="#326BFF" stroke-width="2"/><path d="M13 1.5v23" stroke="#F4F5F7" stroke-width="2"/><path d="M4 17.5c3-2.4 6-3.5 9-3.5s6 1.1 9 3.5" stroke="#326BFF" stroke-width="2" stroke-linecap="round"/></svg>MERIDIANA AUTO</div></div>
+      <div class="pad"><h2 class="hello" style="font-size:30px">Le tue preferite</h2><p class="sub">Ti avvisiamo se il prezzo scende.</p></div>
+      <div id="favs"></div>
+    </section>
+
+    <section class="view" id="v-appt">
+      <div class="brand"><div class="logo"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="11.5" stroke="#326BFF" stroke-width="2"/><path d="M13 1.5v23" stroke="#F4F5F7" stroke-width="2"/><path d="M4 17.5c3-2.4 6-3.5 9-3.5s6 1.1 9 3.5" stroke="#326BFF" stroke-width="2" stroke-linecap="round"/></svg>MERIDIANA AUTO</div></div>
+      <div class="pad"><h2 class="hello" style="font-size:30px">Test drive</h2><p class="sub">Le tue richieste e gli appuntamenti.</p></div>
+      <div id="appts"><p class="empty">Nessun test drive richiesto.</p></div>
+    </section>
+
+    <section class="view" id="v-me">
+      <div class="brand"><div class="logo"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="11.5" stroke="#326BFF" stroke-width="2"/><path d="M13 1.5v23" stroke="#F4F5F7" stroke-width="2"/><path d="M4 17.5c3-2.4 6-3.5 9-3.5s6 1.1 9 3.5" stroke="#326BFF" stroke-width="2" stroke-linecap="round"/></svg>MERIDIANA AUTO</div></div>
+      <div class="pad">
+        <h2 class="hello" style="font-size:30px">Ciao, Davide</h2><p class="sub" style="margin-bottom:14px">Profilo di esempio</p>
+        <div class="list">
+          <button>Valuta la tua auto in permuta<em>›</em></button>
+          <button>Avvisi nuovi arrivi<em>SUV, sotto 30.000 €</em></button>
+          <button>Documenti e garanzia<em>›</em></button>
+          <button>Contatta un consulente<em>WhatsApp</em></button>
+        </div>
+        <p class="credit" style="text-align:left;padding:24px 0">App dimostrativa di LMSoftique. MERIDIANA AUTO è una concessionaria inventata.</p>
+      </div>
+    </section>
+
+    <!-- SCHEDA -->
+    <section class="det" id="det" aria-hidden="true">
+      <div class="gal"><div class="track" id="track"></div><div class="dots" id="dots"></div>
+        <button class="close" id="dclose" aria-label="Chiudi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <button class="heart" id="dheart" aria-label="Preferita"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+      </div>
+      <h2 id="dn"></h2><p class="sub" style="margin:0 18px" id="dv"></p>
+      <div class="price"><b id="dp"></b><span class="sub">IVA esposta · garanzia 12 mesi</span></div>
+      <div class="grid" id="dg"></div>
+      <div class="box">
+        <h4>Stima indicativa della rata</h4>
+        <p class="sub" style="font-size:12.5px">Muovi l'anticipo e scegli la durata.</p>
+        <div class="lab"><span>Anticipo</span><b id="antv"></b></div>
+        <input type="range" id="ant" min="0" max="100" step="1" value="20" aria-label="Anticipo">
+        <div class="lab"><span>Durata</span><b id="durv">48 mesi</b></div>
+        <div class="durs"><button data-m="36">36</button><button class="on" data-m="48">48</button><button data-m="60">60</button><button data-m="72">72</button></div>
+        <div class="est"><small>Importo da finanziare diviso per i mesi, interessi esclusi</small><b id="rata"></b></div>
+        <p class="fine">Stima indicativa, non è un'offerta di finanziamento. La rata reale, con tassi e spese, la calcola il consulente in sede.</p>
+      </div>
+    </section>
+
+    <!-- TEST DRIVE -->
+    <section class="td" id="td" aria-hidden="true">
+      <div class="hd"><button class="back" id="tback" aria-label="Indietro"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><b style="font:700 18px var(--h)">Prenota il test drive</b></div>
+      <div class="mini" id="tmini"></div>
+      <h3 class="q">Che giorno?</h3><div class="days" id="tdays"></div>
+      <h3 class="q">A che ora?</h3><div class="times" id="ttimes"><p class="sub" style="grid-column:1/-1">Scegli prima il giorno.</p></div>
+      <h3 class="q">I tuoi dati</h3>
+      <div class="fields"><div class="fld"><small>Nome</small>Davide Ferrero (esempio)</div><div class="fld"><small>Telefono</small>333 000 0000</div></div>
+      <button class="chk" id="perm"><i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg></i>Ho un'auto da dare in permuta</button>
+    </section>
+
+    <section class="sent" id="sent">
+      <div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="m5 12 5 5 9-10"/></svg></div>
+      <h2>Richiesta inviata.</h2>
+      <p class="sub">Un consulente ti conferma l'appuntamento su WhatsApp. Demo: nessuna richiesta viene inviata davvero.</p>
+      <div class="tk" id="tk"></div>
+      <button id="sok">Torna al catalogo</button>
+    </section>
+
+    <button class="cta" id="cta">Prenota un test drive</button>
+
+    <nav class="nav" aria-label="Navigazione">
+      <button class="on" data-go="cat" aria-label="Catalogo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h14M3 16v-3l2.5-5h13L21 13v3M5 16v2M19 16v2"/><circle cx="7.5" cy="13.5" r=".5"/><circle cx="16.5" cy="13.5" r=".5"/></svg></button>
+      <button data-go="fav" aria-label="Preferite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><i id="favn"></i></button>
+      <button data-go="appt" aria-label="Test drive"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button>
+      <button data-go="me" aria-label="Profilo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
+    </nav>
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+<script>
+(function(){
+const C=[
+ {id:'x5',t:['suv'],n:'BMW X5 xDrive30d',v:'Msport · Steptronic',y:2018,km:74000,f:'Diesel',c:'Automatico',cv:258,p:36900,img:'2272458',nw:1},
+ {id:'a5',t:['ber'],n:'Audi A5 Sportback 40 TDI',v:'S line · S tronic',y:2020,km:54000,f:'Diesel',c:'Automatico',cv:190,p:32500,img:'1879629'},
+ {id:'a1',t:['comp','20k'],n:'Audi A1 1.4 TFSI',v:'S line · 3 porte',y:2016,km:72000,f:'Benzina',c:'Manuale',cv:125,p:14900,img:'383897'},
+ {id:'x3',t:['suv','20k'],n:'BMW X3 xDrive20d',v:'Futura · Steptronic',y:2014,km:139000,f:'Diesel',c:'Automatico',cv:184,p:15900,img:'1216469'},
+ {id:'m4',t:['sport'],n:'BMW M4 Competition',v:'Coupé · M Steptronic',y:2021,km:22000,f:'Benzina',c:'Automatico',cv:510,p:78900,img:'8157299'},
+ {id:'a3',t:['comp','20k'],n:'Audi A3 Sportback 1.6 TDI',v:'Ambition',y:2012,km:118000,f:'Diesel',c:'Manuale',cv:105,p:9400,img:'2138927'},
+ {id:'slk',t:['sport','20k'],n:'Mercedes SLK 200 Kompressor',v:'Roadster · tetto rigido',y:2003,km:98000,f:'Benzina',c:'Manuale',cv:163,p:11500,img:'6010503'}
+];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const grp=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');const eur=v=>'€ '+grp(v);
+const kmf=v=>grp(v)+' km';
+let fav=new Set(),car=null,months=48,day=null,time=null,perm=false,reqs=[],view='cat';
+function card(c){return `<div style="position:relative"><button class="car" data-id="${c.id}">${c.nw?'<span class="tagnew">Appena arrivata</span>':''}<div class="ph"><img src="img/${c.img}.webp" alt="${c.n}" loading="lazy"></div><div class="i"><h3>${c.n}</h3><div class="v">${c.v}</div><div class="specs"><span>${c.y}</span><span>${kmf(c.km)}</span><span>${c.f}</span><span>${c.c}</span></div><div class="pr"><b>${eur(c.p)}</b><small>Garanzia 12 mesi</small></div></div></button><button class="heart${fav.has(c.id)?' on':''}" data-h="${c.id}" aria-label="Preferita" style="right:30px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>`}
+function bind(root){root.querySelectorAll('.car').forEach(b=>b.onclick=()=>openCar(b.dataset.id));root.querySelectorAll('[data-h]').forEach(b=>b.onclick=e=>{e.stopPropagation();toggleFav(b.dataset.h)})}
+function list(f){const L=C.filter(c=>f==='all'||c.t.includes(f)||c.f===f||(f==='km'&&c.km<80000));$('#cars').innerHTML=L.map(card).join('');$('#count').textContent=L.length+(L.length===1?' auto disponibile':' auto disponibili');bind($('#cars'))}
+let curF='all';list('all');
+$$('.f').forEach(b=>b.onclick=()=>{$$('.f').forEach(x=>x.classList.toggle('on',x===b));curF=b.dataset.f;list(curF)});
+function toggleFav(id){fav.has(id)?fav.delete(id):fav.add(id);list(curF);favs();if(car&&car.id===id)$('#dheart').classList.toggle('on',fav.has(id));toast(fav.has(id)?'Salvata nelle preferite':'Tolta dalle preferite')}
+function favs(){const L=C.filter(c=>fav.has(c.id));$('#favs').innerHTML=L.length?L.map(card).join(''):'<p class="empty">Tocca il cuore su un’auto per salvarla qui.</p>';bind($('#favs'));const n=$('#favn');n.textContent=L.length;n.style.display=L.length?'block':'none'}
+favs();
+function openCar(id){car=C.find(c=>c.id===id);
+ const shots=[['center','1'],['30% 55%','1.6'],['78% 70%','1.9']];
+ $('#track').innerHTML=shots.map(([pos,z])=>`<div><img src="img/${car.img}.webp" alt="${car.n}" style="object-position:${pos};transform:scale(${z});transform-origin:${pos}"></div>`).join('');
+ $('#dots').innerHTML=shots.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('');$('#track').scrollLeft=0;
+ $('#track').onscroll=()=>{const k=Math.round($('#track').scrollLeft/$('#track').clientWidth);$$('#dots i').forEach((d,i)=>d.classList.toggle('on',i===k))};
+ $('#dn').textContent=car.n;$('#dv').textContent=car.v;$('#dp').textContent=eur(car.p);
+ $('#dg').innerHTML=[['Anno',car.y],['Chilometri',kmf(car.km)],['Alimentazione',car.f],['Cambio',car.c],['Potenza',car.cv+' CV'],['Proprietari','1']].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');
+ $('#dheart').classList.toggle('on',fav.has(car.id));$('#ant').value=20;months=48;$$('.durs button').forEach(b=>b.classList.toggle('on',b.dataset.m==='48'));rata();
+ $('#det').scrollTop=0;$('#det').classList.add('on');$('#det').setAttribute('aria-hidden','false');cta('Prenota un test drive',false)}
+function rata(){const pct=+$('#ant').value,a=car.p*pct/100;$('#antv').textContent=eur(a)+' ('+pct+'%)';$('#durv').textContent=months+' mesi';$('#rata').textContent=eur((car.p-a)/months)+'/mese'}
+$('#ant').oninput=rata;
+$$('.durs button').forEach(b=>b.onclick=()=>{months=+b.dataset.m;$$('.durs button').forEach(x=>x.classList.toggle('on',x===b));rata()});
+$('#dheart').onclick=()=>toggleFav(car.id);
+$('#dclose').onclick=()=>{$('#det').classList.remove('on');$('#det').setAttribute('aria-hidden','true');car=null;cta()};
+function cta(t,dis){const c=$('#cta');if(!t){c.classList.remove('on');return}c.textContent=t;c.disabled=!!dis;c.classList.add('on')}
+const GG=['dom','lun','mar','mer','gio','ven','sab'],MM=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],GL=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
+let stage='det';
+$('#cta').onclick=()=>{if($('#cta').disabled)return;if(stage==='det')openTd();else send()};
+function openTd(){stage='td';day=null;time=null;perm=false;$('#perm').classList.remove('on');
+ $('#tmini').innerHTML=`<img src="img/${car.img}.webp" alt=""><div><b>${car.n}</b><small class="sub">${car.y} · ${kmf(car.km)} · ${eur(car.p)}</small></div>`;
+ const D=[];const d=new Date();d.setHours(0,0,0,0);for(let i=1;D.length<10;i++){const x=new Date(d);x.setDate(d.getDate()+i);D.push(x)}
+ $('#tdays').innerHTML=D.map((x,k)=>`<button class="day${x.getDay()===0?' closed':''}" data-k="${k}"><small>${GG[x.getDay()]}</small><b>${x.getDate()}</b><small>${MM[x.getMonth()]}</small></button>`).join('');
+ $('#ttimes').innerHTML='<p class="sub" style="grid-column:1/-1">Scegli prima il giorno.</p>';
+ $$('#tdays .day').forEach(b=>b.onclick=()=>{day=D[b.dataset.k];time=null;$$('#tdays .day').forEach(x=>x.classList.toggle('on',x===b));
+  const T=['09:30','10:30','11:30','15:00','16:00','17:00','18:00'].filter(t=>!(day.getDay()===6&&t>'12'));
+  $('#ttimes').innerHTML=T.map((t,i)=>`<button class="tm${(day.getDate()+i)%4===0?' off':''}" data-t="${t}">${t}</button>`).join('');
+  $$('#ttimes .tm').forEach(m=>m.onclick=()=>{time=m.dataset.t;$$('#ttimes .tm').forEach(x=>x.classList.toggle('on',x===m));cta('Invia richiesta',false)});cta('Invia richiesta',true)});
+ $('#td').scrollTop=0;$('#td').classList.add('on');$('#td').setAttribute('aria-hidden','false');cta('Invia richiesta',true)}
+$('#perm').onclick=()=>{perm=!perm;$('#perm').classList.toggle('on',perm)};
+$('#tback').onclick=()=>{$('#td').classList.remove('on');stage='det';cta('Prenota un test drive',false)};
+function send(){const when=GL[day.getDay()]+' '+day.getDate()+' '+MM[day.getMonth()]+', ore '+time;reqs.unshift({car,when});
+ $('#tk').innerHTML=`<div><span>Auto</span><b>${car.n}</b></div><div><span>Quando</span><b>${when}</b></div><div><span>Permuta</span><b>${perm?'Sì, da valutare':'No'}</b></div>`;
+ $('#sent').classList.add('on');cta();
+ $('#appts').innerHTML=reqs.map(r=>`<div class="appt"><img src="img/${r.car.img}.webp" alt=""><div><b>${r.car.n}</b><small class="sub">${r.when}</small></div><span class="st">In attesa</span></div>`).join('')}
+$('#sok').onclick=()=>{$('#sent').classList.remove('on');$('#td').classList.remove('on');$('#det').classList.remove('on');car=null;stage='det';go('cat')};
+function go(v){view=v;$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===v));$('#v-'+v).scrollTop=0}
+$$('[data-go]').forEach(b=>b.onclick=()=>{if(car){$('#det').classList.remove('on');$('#td').classList.remove('on');car=null;stage='det';cta()}go(b.dataset.go)});
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1700)}
+})();
+</script>
+</body>
+</html>
