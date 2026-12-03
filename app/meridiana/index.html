@@ -55,6 +55,7 @@ h1.hello{font:700 34px/1.04 var(--h);letter-spacing:-.035em;margin:12px 0 16px}
 .feat h2{font:700 22px/1.1 var(--h);letter-spacing:-.02em;margin-top:6px}
 .feat .go{font-size:13.5px;font-weight:600;border-bottom:1px solid var(--ink);padding-bottom:2px}
 .list{margin-top:22px}
+.list>div:first-child .car{border-top:0}
 .car{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:center;width:100%;padding:14px 0;border-top:1px solid var(--line);position:relative}
 .car .ph{aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:var(--soft)}
 .car h3{font:700 15.5px/1.2 var(--h);letter-spacing:-.01em}
@@ -309,7 +310,7 @@ let F={t:new Set(),f:new Set(),pmax:80000,kmax:140000},fav=new Set(),car=null,mo
 function match(c){return(!F.t.size||F.t.has(c.t))&&(!F.f.size||F.f.has(c.f))&&c.p<=F.pmax&&c.km<=F.kmax}
 function row(c,sel){return `<div style="position:relative">${sel?`<span class="sel${pick.includes(c.id)?' on':''}" data-s="${c.id}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F5F3EE" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg></span>`:''}<button class="car" data-id="${c.id}">${ph(c)}<div style="padding-right:34px"><h3>${c.n}</h3><div class="s">${c.y} · ${kmf(c.km)} · ${c.f}</div><b>${eur(c.p)}</b></div></button><button class="heart${fav.has(c.id)?' on':''}" data-h="${c.id}" aria-label="Preferita">${HEART}</button></div>`}
 function bind(root){root.querySelectorAll('.car').forEach(b=>b.onclick=()=>{if(picking){togglePick(b.dataset.id);return}openCar(b.dataset.id)});root.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>toggleFav(b.dataset.h))}
-function list(){const L=C.filter(c=>c.id!=='m4'&&match(c));const fm=match(C[0]);$('#feat').style.display=fm?'':'none';
+function list(){const L=C.filter(c=>c.id!=='m4'&&match(c));const fm=match(C[0]);$('#feat').style.display=fm?'':'none';$('#cars').style.marginTop=fm?'':'4px';
  $('#cars').innerHTML=L.map(c=>row(c)).join('')||'<p class="empty" style="padding:20px 0">Nessuna vettura con questi filtri.</p>';bind($('#cars'));
  const n=L.length+(fm?1:0);$('#count').textContent=n+(n===1?' vettura disponibile':' vetture disponibili');
  const k=F.t.size+F.f.size+(F.pmax<80000)+(F.kmax<140000);$('#fn').textContent=k?' · '+k:''}
