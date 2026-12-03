@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VELÙ · App demo di LMSoftique</title>
+<meta name="description" content="App demo per un centro estetico inventato: trattamenti, scelta dell'operatrice, giorno e orario, prenotazione in tre passaggi. Realizzata da LMSoftique.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F8F3ED">
+<style>
+@font-face{font-family:'Cormorant Garamond';font-weight:500;font-display:swap;src:url(../../fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:500;font-style:italic;font-display:swap;src:url(../../fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:swap;src:url(../../fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-weight:400;font-display:swap;src:url(../../fonts/manrope-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-weight:500;font-display:swap;src:url(../../fonts/manrope-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-weight:600;font-display:swap;src:url(../../fonts/manrope-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-weight:700;font-display:swap;src:url(../../fonts/manrope-latin-700-normal.woff2) format('woff2')}
+:root{--bg:#F8F3ED;--paper:#fffdfa;--plum:#713C50;--ink:#262222;--mute:#6f6460;--line:#e8dfd6;--soft:#efe6dd;
+  --h:'Cormorant Garamond',Georgia,serif;--b:'Manrope',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:#e9e1d8;color:var(--ink);font:15px/1.5 var(--b);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+img{display:block;max-width:100%}
+.stage{min-height:100%;display:flex;align-items:center;justify-content:center;gap:64px}
+.device{position:relative;width:100vw;height:100vh;height:100dvh;background:var(--bg);overflow:hidden}
+.side{display:none}
+@media (min-width:760px){
+  .stage{padding:32px}
+  .device{width:390px;height:min(844px,calc(100vh - 64px));border-radius:46px;box-shadow:0 0 0 10px #1d1a1a,0 0 0 11px #3a3434,0 40px 90px -30px rgba(113,60,80,.45)}
+  .side{display:block;max-width:340px}
+}
+.side small{font:600 12px/1 var(--b);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.side h1{font:500 76px/.9 var(--h);margin:14px 0 18px;color:var(--plum)}
+.side p{color:#5f5552;margin-bottom:22px}
+.side a{display:inline-block;background:var(--plum);color:#fff;font-weight:600;text-decoration:none;padding:13px 22px;border-radius:999px}
+.side a.ghost{background:none;color:var(--ink);padding:13px 4px;margin-left:10px;text-decoration:underline;text-underline-offset:4px}
+.view{position:absolute;inset:0;overflow-y:auto;padding:calc(18px + env(safe-area-inset-top)) 0 100px;scrollbar-width:none;display:none}
+.view::-webkit-scrollbar{display:none}
+.view.on{display:block}
+.pad{padding:0 22px}
+.brand{display:flex;justify-content:space-between;align-items:center;padding:6px 22px 0}
+.logo{font:600 26px/1 var(--h);letter-spacing:.18em;color:var(--plum)}
+.demo{font-size:10.5px;letter-spacing:.06em;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.hello{font:500 44px/1 var(--h);margin:26px 0 8px;letter-spacing:-.01em}
+.hello em{color:var(--plum)}
+.sub{color:var(--mute);font-size:14px}
+.next{display:flex;gap:14px;align-items:center;margin:20px 22px 0;padding:14px 16px;border-radius:18px;background:var(--plum);color:#fff}
+.next small{opacity:.75;font-size:12px;display:block}
+.next b{font-weight:600}
+.next .d{margin-left:auto;text-align:center;font:500 30px/1 var(--h)}
+.next .d span{display:block;font:600 10px/1 var(--b);letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-top:3px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:22px 22px 8px;scrollbar-width:none;position:sticky;top:-19px;background:var(--bg);z-index:2}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;padding:9px 17px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;font-weight:500;color:#6e6360}
+.cat.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tr{display:flex;gap:14px;margin:12px 22px 0;padding:12px;border-radius:22px;background:var(--paper);border:1px solid var(--line);align-items:center;width:calc(100% - 44px)}
+.tr img{width:92px;height:108px;border-radius:16px;object-fit:cover;flex:none}
+.tr h3{font:600 23px/1.05 var(--h)}
+.tr p{font-size:12.5px;color:var(--mute);margin:4px 0 10px}
+.meta{display:flex;align-items:center;gap:10px;font-size:13px}
+.meta b{font-weight:700}
+.meta i{font-style:normal;color:var(--mute)}
+.pill{margin-left:auto;background:var(--soft);color:var(--plum);font-weight:700;font-size:12.5px;padding:7px 13px;border-radius:999px}
+.sec{font:500 28px/1 var(--h);margin:30px 22px 4px}
+.credit{color:#9a8f8a;font-size:11px;text-align:center;padding:26px 22px 0}
+/* flusso prenotazione */
+.book{position:absolute;inset:0;z-index:20;background:var(--bg);transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.book.on{transform:none}
+.bhead{display:flex;align-items:center;gap:12px;padding:calc(16px + env(safe-area-inset-top)) 18px 10px}
+.back{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:var(--paper)}
+.prog{flex:1;display:flex;gap:6px}
+.prog i{flex:1;height:3px;border-radius:2px;background:var(--line);transition:.3s}
+.prog i.on{background:var(--plum)}
+.bbody{flex:1;overflow-y:auto;padding:4px 22px 130px;scrollbar-width:none}
+.bbody::-webkit-scrollbar{display:none}
+.chosen{display:flex;gap:12px;align-items:center;padding:12px;border-radius:18px;background:var(--paper);border:1px solid var(--line);margin-bottom:22px}
+.chosen img{width:54px;height:54px;border-radius:12px;object-fit:cover}
+.chosen b{font:600 20px/1.1 var(--h);display:block}
+.q{font:500 32px/1.05 var(--h);margin:4px 0 14px}
+.ops{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.op{padding:16px 6px 14px;border-radius:18px;border:1px solid var(--line);background:var(--paper);text-align:center;transition:.2s}
+.op .av{width:54px;height:54px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font:600 22px/1 var(--h);color:#fff}
+.op b{display:block;font-weight:600;font-size:14px}
+.op small{color:var(--mute);font-size:11.5px}
+.op.on{border-color:var(--plum);box-shadow:0 0 0 1.5px var(--plum) inset;background:#fbf4f6}
+.days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -22px;padding:0 22px 4px}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;width:58px;padding:11px 0 10px;border-radius:16px;border:1px solid var(--line);background:var(--paper);text-align:center}
+.day small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.day b{display:block;font:600 26px/1.1 var(--h)}
+.day.on{background:var(--plum);border-color:var(--plum);color:#fff}.day.on small{color:#f0dbe3}
+.day.closed{opacity:.4;pointer-events:none}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.tm{padding:11px 0;border-radius:12px;border:1px solid var(--line);background:var(--paper);text-align:center;font-weight:600;font-size:14px}
+.tm.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tm.off{color:#c9beb6;text-decoration:line-through;pointer-events:none;background:transparent}
+.lab{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:22px 0 10px}
+.sum{border-radius:22px;background:var(--paper);border:1px solid var(--line);padding:6px 18px}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.sum div:last-child{border:0}
+.sum span{color:var(--mute)}
+.sum b{font-weight:600;text-align:right}
+.note{margin-top:14px;font-size:12.5px;color:var(--mute)}
+.cta{position:absolute;left:18px;right:18px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:22;padding:17px;border-radius:999px;background:var(--plum);color:#fff;font-weight:700;text-align:center;font-size:15.5px;transition:.25s;box-shadow:0 14px 30px -14px rgba(113,60,80,.7)}
+.cta[disabled]{background:#cbbfc3;box-shadow:none;cursor:default}
+/* conferma */
+.done{position:absolute;inset:0;z-index:30;background:var(--plum);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:28px;opacity:0;pointer-events:none;transition:opacity .45s}
+.done.on{opacity:1;pointer-events:auto}
+.done .ring{width:74px;height:74px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);display:grid;place-items:center;margin-bottom:26px}
+.done h2{font:500 48px/1 var(--h);margin-bottom:12px}
+.done h2 em{font-style:italic}
+.done p{opacity:.85}
+.ticket{margin:26px 0 22px;border-radius:22px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:18px}
+.ticket .big{font:500 34px/1 var(--h)}
+.ticket small{opacity:.75}
+.dbtn{display:flex;gap:10px}
+.dbtn button{flex:1;text-align:center;padding:14px;border-radius:999px;border:1px solid rgba(255,255,255,.4);font-weight:600;font-size:14px}
+.dbtn button.w{background:#fff;color:var(--plum);border-color:#fff}
+/* appuntamenti */
+.ap{margin:14px 22px 0;padding:16px;border-radius:22px;background:var(--paper);border:1px solid var(--line);display:flex;gap:14px;align-items:center}
+.ap .d{width:60px;text-align:center;border-right:1px solid var(--line);padding-right:12px;flex:none}
+.ap .d b{display:block;font:600 32px/1 var(--h);color:var(--plum)}
+.ap .d small{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.ap h4{font:600 20px/1.1 var(--h)}
+.ap p{font-size:12.5px;color:var(--mute)}
+.ap .mv{margin-left:auto;font-size:12px;font-weight:700;color:var(--plum);border:1px solid var(--line);border-radius:999px;padding:7px 11px}
+.ap.past{opacity:.55}
+.pack{margin:16px 22px 0;border-radius:24px;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
+.pack img{width:100%;aspect-ratio:16/8;object-fit:cover}
+.pack div{padding:14px 18px 18px}
+.pack h3{font:600 26px/1 var(--h)}
+.pack p{font-size:13px;color:var(--mute);margin:6px 0 12px}
+.pack .row{display:flex;align-items:center;gap:10px}
+.pack .row b{font:600 26px/1 var(--h);color:var(--plum)}
+.pack .row s{color:var(--mute);font-size:13px}
+.pack .row button{margin-left:auto;background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600}
+.list button{display:flex;justify-content:space-between;width:100%;padding:16px 0;border-bottom:1px solid var(--line)}
+.list em{font-style:normal;color:var(--mute)}
+.nav{position:absolute;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:space-around;padding:12px 10px calc(14px + env(safe-area-inset-bottom));background:rgba(248,243,237,.93);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.nav button{width:52px;height:40px;display:grid;place-items:center;border-radius:14px;color:#b0a59f;position:relative}
+.nav button.on{color:var(--plum)}
+.nav button.on::after{content:"";position:absolute;bottom:-4px;width:4px;height:4px;border-radius:50%;background:var(--plum)}
+.badge{position:absolute;top:4px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--plum);display:none}
+.toast{position:absolute;left:50%;top:calc(20px + env(safe-area-inset-top));z-index:40;transform:translate(-50%,-20px);opacity:0;background:var(--ink);color:var(--bg);font-weight:600;font-size:13.5px;padding:10px 16px;border-radius:999px;transition:.3s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <aside class="side">
+    <small>App demo · LMSoftique</small>
+    <h1>Velù</h1>
+    <p>Un centro estetico inventato da noi per farti provare l'app: la cliente sceglie il trattamento, l'operatrice, il giorno e l'orario libero, e conferma da sola. Anche alle 23, a centro chiuso. Le prenotazioni sono simulate.</p>
+    <a href="https://lmsoftique.it/preventivo">Voglio un'app così</a><a class="ghost" href="https://lmsoftique.it/#app">Altre app</a>
+  </aside>
+
+  <div class="device">
+    <!-- TRATTAMENTI -->
+    <section class="view on" id="v-home">
+      <div class="brand"><div class="logo">VELÙ</div><span class="demo">Demo · attività inventata</span></div>
+      <div class="pad"><h2 class="hello">Il tuo momento<br>di <em>bellezza</em>.</h2><p class="sub">Scegli il trattamento e prenota in tre passaggi.</p></div>
+      <div id="nextbox"></div>
+      <nav class="cats" aria-label="Categorie">
+        <button class="cat on" data-c="tutti">Tutti</button><button class="cat" data-c="viso">Viso</button><button class="cat" data-c="corpo">Corpo e massaggi</button><button class="cat" data-c="mani">Mani</button>
+      </nav>
+      <div id="trs"></div>
+      <p class="credit">Foto: Pixabay · App dimostrativa realizzata da LMSoftique</p>
+    </section>
+
+    <!-- APPUNTAMENTI -->
+    <section class="view" id="v-app">
+      <div class="brand"><div class="logo">VELÙ</div></div>
+      <div class="pad"><h2 class="hello" style="font-size:38px">I tuoi appuntamenti</h2></div>
+      <div id="aps"></div>
+      <h3 class="sec">Passati</h3>
+      <div class="ap past"><div class="d"><b>12</b><small>ott</small></div><div><h4>Manicure semipermanente</h4><p>Con Elena · 45 min</p></div><span class="mv">Riprenota</span></div>
+    </section>
+
+    <!-- PACCHETTI -->
+    <section class="view" id="v-pack">
+      <div class="brand"><div class="logo">VELÙ</div></div>
+      <div class="pad"><h2 class="hello" style="font-size:38px">Pacchetti e regali</h2><p class="sub">Più sedute, meno spesa. Prezzi di esempio.</p></div>
+      <div class="pack"><img src="img/1327847.webp" alt=""><div><h3>Percorso Luminosità</h3><p>3 pulizie viso profonde da fare in 3 mesi.</p><div class="row"><b>€ 145</b><s>€ 165</s><button data-buy="Percorso Luminosità">Acquista</button></div></div></div>
+      <div class="pack"><img src="img/5314298.webp" alt=""><div><h3>Cinque massaggi</h3><p>Rilassante o hot stone, quando vuoi tu.</p><div class="row"><b>€ 240</b><s>€ 275</s><button data-buy="Cinque massaggi">Acquista</button></div></div></div>
+      <div class="pack"><img src="img/4993472.webp" alt=""><div><h3>Buono regalo</h3><p>Da 50, 100 o 150 euro. Arriva via WhatsApp con il tuo messaggio.</p><div class="row"><b>da € 50</b><button data-buy="Buono regalo">Regala</button></div></div></div>
+      <p class="credit">Acquisti simulati: nessun pagamento reale.</p>
+    </section>
+
+    <!-- PROFILO -->
+    <section class="view" id="v-me">
+      <div class="brand"><div class="logo">VELÙ</div></div>
+      <div class="pad">
+        <h2 class="hello" style="font-size:38px">Ciao, Martina</h2><p class="sub" style="margin-bottom:14px">Profilo di esempio</p>
+        <div class="list">
+          <button>Promemoria il giorno prima<em>WhatsApp</em></button>
+          <button>Operatrice preferita<em>Sara</em></button>
+          <button>Tipo di pelle<em>Mista</em></button>
+          <button>Sedute rimaste nei pacchetti<em>2</em></button>
+        </div>
+        <p class="credit" style="text-align:left;padding:24px 0">App dimostrativa di LMSoftique. VELÙ è un centro estetico inventato.</p>
+      </div>
+    </section>
+
+    <!-- PRENOTAZIONE -->
+    <section class="book" id="book" aria-hidden="true">
+      <div class="bhead"><button class="back" id="bback" aria-label="Indietro"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#262222" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><div class="prog"><i></i><i></i><i></i></div></div>
+      <div class="bbody" id="bbody"></div>
+      <button class="cta" id="cta" disabled>Continua</button>
+    </section>
+
+    <section class="done" id="done">
+      <div class="ring"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="m5 12 5 5 9-10"/></svg></div>
+      <h2>Ti <em>aspettiamo</em>.</h2>
+      <p>Il giorno prima ti arriva un promemoria su WhatsApp.</p>
+      <div class="ticket" id="ticket"></div>
+      <div class="dbtn"><button class="w" id="d-ok">Fatto</button><button id="d-move">Riprogramma</button></div>
+    </section>
+
+    <nav class="nav" aria-label="Navigazione">
+      <button class="on" data-go="home" aria-label="Trattamenti"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 21c-4-3-7-6.5-7-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 14.5 16 18 12 21z"/></svg></button>
+      <button data-go="app" aria-label="Appuntamenti"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><i class="badge" id="badge"></i></button>
+      <button data-go="pack" aria-label="Pacchetti"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18v-0M12 9v11M12 9S10.5 4 8 4.5 7.5 9 12 9zm0 0s1.5-5 4-4.5S16.5 9 12 9z"/></svg></button>
+      <button data-go="me" aria-label="Profilo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
+    </nav>
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+<script>
+(function(){
+const T=[
+ {id:'pulizia',c:'viso',n:'Pulizia viso profonda',d:'Detersione, vapore, estrazione delicata e maschera finale.',min:60,p:55,img:'8224799'},
+ {id:'idra',c:'viso',n:'Trattamento idratante',d:'Massaggio viso e siero all’acido ialuronico.',min:50,p:60,img:'3106607'},
+ {id:'masc',c:'viso',n:'Maschera purificante',d:'Argilla verde e cetriolo per pelli miste.',min:45,p:48,img:'6557552'},
+ {id:'relax',c:'corpo',n:'Massaggio rilassante',d:'Oli caldi e luci soffuse, tutto il corpo.',min:50,p:55,img:'3065579'},
+ {id:'stone',c:'corpo',n:'Massaggio hot stone',d:'Pietre laviche calde lungo la schiena.',min:75,p:80,img:'3184610'},
+ {id:'mani',c:'mani',n:'Manicure semipermanente',d:'Preparazione unghie e colore a scelta.',min:45,p:30,img:'870857'},
+ {id:'paraf',c:'mani',n:'Trattamento mani alla paraffina',d:'Mani morbide in mezz’ora.',min:30,p:25,img:'4713579'}
+];
+const OPS=[{n:'Sara',r:'Viso e corpo',c:'#713C50'},{n:'Elena',r:'Mani e viso',c:'#a0707f'},{n:'Prima libera',r:'Più orari',c:'#262222'}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const GG=['dom','lun','mar','mer','gio','ven','sab'],MM=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const GL=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
+let tr=null,op=null,day=null,time=null,step=0,bookings=[];
+function list(c){$('#trs').innerHTML=T.filter(t=>c==='tutti'||t.c===c).map(t=>`<button class="tr" data-id="${t.id}"><img src="img/${t.img}.webp" alt="${t.n}" loading="lazy"><div style="flex:1;min-width:0"><h3>${t.n}</h3><p>${t.d}</p><div class="meta"><b>€ ${t.p}</b><i>${t.min} min</i><span class="pill">Prenota</span></div></div></button>`).join('');
+ $$('.tr').forEach(b=>b.onclick=()=>open(b.dataset.id))}
+list('tutti');
+$$('.cat').forEach(c=>c.onclick=()=>{$$('.cat').forEach(x=>x.classList.toggle('on',x===c));list(c.dataset.c)});
+function days(){const out=[];const d=new Date();d.setHours(0,0,0,0);for(let i=1;out.length<12;i++){const x=new Date(d);x.setDate(d.getDate()+i);out.push(x)}return out}
+function slots(dt){const all=['09:00','09:30','10:30','11:00','11:30','14:30','15:00','16:00','16:30','17:30','18:00','18:30'];const seed=dt.getDate()*7+dt.getMonth()*3+(op?op.n.length:0);return all.map((t,i)=>({t,off:((seed+i*5)%7)<2}))}
+function open(id){tr=T.find(t=>t.id===id);op=null;day=null;time=null;step=0;render();$('#book').classList.add('on');$('#book').setAttribute('aria-hidden','false')}
+function chosen(){return `<div class="chosen"><img src="img/${tr.img}.webp" alt=""><div><b>${tr.n}</b><small class="sub">${tr.min} min · € ${tr.p}</small></div></div>`}
+function render(){
+ $$('.prog i').forEach((i,k)=>i.classList.toggle('on',k<=step));const B=$('#bbody'),C=$('#cta');B.scrollTop=0;
+ if(step===0){B.innerHTML=chosen()+`<h3 class="q">Con chi?</h3><div class="ops">${OPS.map((o,k)=>`<button class="op${op===o?' on':''}" data-k="${k}"><span class="av" style="background:${o.c}">${o.n==='Prima libera'?'✦':o.n[0]}</span><b>${o.n}</b><small>${o.r}</small></button>`).join('')}</div><div class="lab">Cosa include</div><p class="sub" style="color:#4d4441">${tr.d} Durata ${tr.min} minuti. Si paga in centro, nessun anticipo.</p><p class="note">Le operatrici sono personaggi di esempio.</p>`;
+  $$('.op').forEach(b=>b.onclick=()=>{op=OPS[b.dataset.k];$$('.op').forEach(x=>x.classList.toggle('on',x===b));C.disabled=false});C.textContent='Continua';C.disabled=!op}
+ if(step===1){const D=days();B.innerHTML=chosen()+`<h3 class="q">Quando?</h3><div class="days">${D.map((d,k)=>`<button class="day${d.getDay()===0||d.getDay()===1?' closed':''}${day&&+day===+d?' on':''}" data-k="${k}"><small>${GG[d.getDay()]}</small><b>${d.getDate()}</b><small>${MM[d.getMonth()]}</small></button>`).join('')}</div><div class="lab" id="tlab">Scegli un giorno</div><div class="times" id="times"></div>`;
+  const draw=()=>{if(!day){$('#times').innerHTML='';return}$('#tlab').textContent='Orari liberi · '+GL[day.getDay()]+' '+day.getDate();$('#times').innerHTML=slots(day).map(s=>`<button class="tm${s.off?' off':''}${time===s.t?' on':''}" data-t="${s.t}">${s.t}</button>`).join('');$$('.tm').forEach(b=>b.onclick=()=>{time=b.dataset.t;$$('.tm').forEach(x=>x.classList.toggle('on',x===b));C.disabled=false})};
+  $$('.day').forEach(b=>b.onclick=()=>{day=D[b.dataset.k];time=null;C.disabled=true;$$('.day').forEach(x=>x.classList.toggle('on',x===b));draw()});draw();C.textContent='Continua';C.disabled=!time}
+ if(step===2){const end=addMin(time,tr.min);B.innerHTML=`<h3 class="q" style="margin-top:4px">Tutto giusto?</h3><div class="sum"><div><span>Trattamento</span><b>${tr.n}</b></div><div><span>Operatrice</span><b>${op.n==='Prima libera'?'Prima operatrice libera':op.n}</b></div><div><span>Giorno</span><b>${cap(GL[day.getDay()])} ${day.getDate()} ${MM[day.getMonth()]}</b></div><div><span>Orario</span><b>${time} – ${end}</b></div><div><span>Prezzo</span><b>€ ${tr.p}, si paga in centro</b></div></div><p class="note">Puoi spostare o annullare gratis fino a 24 ore prima. Demo: nessuna prenotazione viene inviata.</p>`;C.textContent='Conferma prenotazione';C.disabled=false}
+}
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+function addMin(t,m){let[h,mm]=t.split(':').map(Number);mm+=m;h+=Math.floor(mm/60);mm%=60;return String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0')}
+$('#cta').onclick=()=>{if($('#cta').disabled)return;if(step<2){step++;render()}else confirm()};
+$('#bback').onclick=()=>{if(step>0){step--;render()}else closeBook()};
+function closeBook(){$('#book').classList.remove('on');$('#book').setAttribute('aria-hidden','true')}
+function confirm(){const b={tr,op,day,time};bookings=[b];
+ $('#ticket').innerHTML=`<div class="big">${cap(GL[day.getDay()])} ${day.getDate()} ${MM[day.getMonth()]} · ${time}</div><small>${tr.n} · ${op.n==='Prima libera'?'prima operatrice libera':'con '+op.n} · ${tr.min} min</small>`;
+ $('#done').classList.add('on');renderAps();$('#badge').style.display='block'}
+$('#d-ok').onclick=()=>{$('#done').classList.remove('on');closeBook();go('app')};
+$('#d-move').onclick=()=>{$('#done').classList.remove('on');step=1;time=null;render()};
+function renderAps(){const b=bookings[0];
+ $('#aps').innerHTML=b?`<div class="ap"><div class="d"><b>${b.day.getDate()}</b><small>${MM[b.day.getMonth()]}</small></div><div><h4>${b.tr.n}</h4><p>${b.time} · ${b.op.n==='Prima libera'?'prima libera':'con '+b.op.n} · ${b.tr.min} min</p></div><button class="mv" id="mv">Sposta</button></div>`:'<p class="sub" style="padding:10px 22px">Nessun appuntamento in programma.</p>';
+ $('#nextbox').innerHTML=b?`<div class="next"><div><small>Il tuo prossimo appuntamento</small><b>${b.tr.n}</b><small>${b.time} · ${b.op.n==='Prima libera'?'prima libera':'con '+b.op.n}</small></div><div class="d">${b.day.getDate()}<span>${MM[b.day.getMonth()]}</span></div></div>`:'';
+ const mv=$('#mv');if(mv)mv.onclick=()=>{tr=b.tr;op=b.op;day=b.day;time=null;step=1;render();$('#book').classList.add('on')}}
+renderAps();
+$$('[data-buy]').forEach(b=>b.onclick=()=>toast(b.dataset.buy+': acquisto simulato'));
+function go(v){$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===v));$('#v-'+v).scrollTop=0;if(v==='app')$('#badge').style.display='none'}
+$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1900)}
+})();
+</script>
+</body>
+</html>
