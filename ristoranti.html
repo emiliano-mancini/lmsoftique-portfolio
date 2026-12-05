@@ -225,9 +225,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
       <p class="lead">Chi ti cerca dal telefono trova il menu, le foto vere del locale e un modulo per chiedere il tavolo. Tu ricevi la richiesta e confermi. Prezzo chiaro: 1.190 €, oppure 790 € se ti basta il sito vetrina.</p>
       <div class="actions">
         <a class="btn" href="#richiesta" data-pacchetto="prenotazioni">Chiedi il preventivo</a>
-        <a class="ig" href="#richiesta" data-pacchetto="consulenza">Chiamata gratuita di 15 minuti, la sera</a>
+        <a class="ig" href="demo/trattoria/" target="_blank" rel="noopener">Prova il sito dimostrativo ↗</a>
       </div>
-      <p class="alt">Ti rispondiamo noi, di persona. Le chiamate le facciamo la sera, dalle 20:30.</p>
+      <p class="alt" style="margin-top:12px"><a href="#richiesta" data-pacchetto="consulenza" style="color:var(--glow)">Oppure richiedi una chiamata gratuita di 15 minuti</a></p>
+      <p class="alt">Ti rispondiamo entro 24 ore, noi, di persona. L'orario della chiamata lo fissiamo insieme, quando non sei in servizio.</p>
     </div>
   </section>
 
@@ -244,7 +245,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
           <div class="price">1.190 €</div>
           <p>Il sito completo, con la richiesta di prenotazione del tavolo.</p>
           <ul>
-            <li><strong>Modulo di prenotazione:</strong> giorno, ora, numero di persone e telefono del cliente. La richiesta ti arriva subito e la confermi tu.</li>
+            <li><strong>Modulo di prenotazione:</strong> giorno, ora, numero di persone e telefono del cliente. Ricevi le richieste di prenotazione via email. Sei tu a decidere quali confermare: il cliente sa che la sua è una richiesta, non una prenotazione già confermata.</li>
             <li>Menu sempre leggibile dal telefono, con prezzi e allergeni se ce li dai.</li>
             <li>Le foto vere del tuo locale e dei tuoi piatti.</li>
             <li>Orari, mappa, telefono e WhatsApp a un tocco.</li>
@@ -274,13 +275,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
             <li>Il sito fatto su misura per il tuo locale, non un modello uguale per tutti.</li>
             <li><strong>Due giri di correzioni</strong> prima di andare online.</li>
             <li>Messa online e collegamento al tuo dominio.</li>
-            <li>Ti spieghiamo come cambiare da solo menu e orari, se vuoi farlo tu.</li>
           </ul>
         </div>
         <div>
           <h3>Non compreso</h3>
           <ul>
-            <li><strong>Il dominio</strong> (l'indirizzo del sito): lo intestiamo a te e lo paghi tu al fornitore, di solito pochi euro all'anno.</li>
+            <li><strong>Il dominio</strong> (l'indirizzo del sito): lo intestiamo a te e lo paghi tu al fornitore. Il costo dipende dal fornitore e dal dominio scelto.</li>
+            <li><strong>L'hosting</strong> (lo spazio dove sta il sito online): a carico tuo, anche negli anni successivi. Il costo te lo diciamo nel preventivo.</li>
             <li>Servizio fotografico: usiamo le tue foto.</li>
             <li>Ordini e pagamenti online, e collegamenti a piattaforme di prenotazione esterne.</li>
             <li>Modifiche dopo la consegna: si fanno con la gestione da 29 € al mese (facoltativa) o si pagano a parte, con il prezzo detto prima.</li>
@@ -297,6 +298,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
         <p>Separiamo i siti consegnati ai clienti, quelli ancora in lavorazione e le demo inventate da noi per mostrare cosa sappiamo fare.</p>
       </div>
       <div class="kind">
+        <div>
+          <h3 class="sub">Il sito per ristoranti, da provare</h3>
+          <div class="feature" style="margin-top:14px">
+            <div class="screen">
+              <div class="top"><i></i><i></i><i></i><span>demo · trattoria inventata</span></div>
+              <a href="demo/trattoria/" target="_blank" rel="noopener"><img src="demo/trattoria/anteprima.jpg" alt="Anteprima della demo: sito di una trattoria inventata con menu e prenotazione" style="display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top"></a>
+            </div>
+            <div>
+              <span class="status s-demo">Demo · attività inventata</span>
+              <p style="margin-top:10px"><b style="color:var(--ice)">Trattoria Borgo Nove</b> non esiste: l'abbiamo creata noi per farti vedere esattamente cosa ricevi con il sito da 1.190 €. Menu, orari, mappa e la richiesta di prenotazione, da provare dal telefono. Le prenotazioni sono simulate e non arrivano a nessuno.</p>
+              <a class="go" href="demo/trattoria/" target="_blank" rel="noopener">Prova la demo ↗</a>
+            </div>
+          </div>
+        </div>
         <div>
           <h3 class="sub">Consegnati e online</h3>
           <div class="feature" style="margin-top:14px">
@@ -354,7 +369,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
     <div class="wrap">
       <div class="head"><div><span class="mono">Come funziona</span><h2>Quattro passi, nessuna sorpresa.</h2></div></div>
       <div class="steps">
-        <div><h3>Ci scrivi</h3><p>Compili il modulo qui sotto o prenoti la chiamata di 15 minuti, la sera.</p></div>
+        <div><h3>Ci scrivi</h3><p>Compili il modulo qui sotto o chiedi la chiamata gratuita di 15 minuti, in un orario in cui non sei in servizio.</p></div>
         <div><h3>Ti richiamiamo</h3><p>Capiamo cosa ti serve e ti mandiamo il preventivo scritto, con il prezzo di questa pagina.</p></div>
         <div><h3>Confermi</h3><p>Paghi metà come acconto e ci mandi foto, menu e orari.</p></div>
         <div><h3>Online</h3><p>Rivedi il sito, facciamo le correzioni, va online e paghi l'altra metà.</p></div>
@@ -362,14 +377,28 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
     </div>
   </section>
 
+  <section class="block" id="domande">
+    <div class="wrap">
+      <div class="head"><div><span class="mono">Domande</span><h2>Le cose che ci chiedono di più.</h2></div></div>
+      <div class="terms">
+        <div><h3>La prenotazione è confermata subito?</h3><p>No. Il cliente manda una richiesta con giorno, ora e persone, e a te arriva via email. Sei tu a confermarla, per telefono o per messaggio. Così non ti trovi tavoli prenotati che non hai.</p></div>
+        <div><h3>Quanto tempo ci vuole?</h3><p>Dipende da quanto materiale hai già pronto (foto, menu, orari). Te lo diciamo nel preventivo, prima che tu confermi.</p></div>
+        <div><h3>Ci sono costi ogni anno?</h3><p>Sì: dominio e hosting sono a carico tuo, ogni anno. Gli importi te li scriviamo nel preventivo, prima di confermare: niente sorprese dopo.</p></div>
+        <div><h3>E se voglio cambiare il menu?</h3><p>Ce lo mandi e lo aggiorniamo noi. Con la gestione facoltativa da 29 € al mese le modifiche sono seguite da noi; senza gestione si pagano a parte, con il prezzo detto prima.</p></div>
+        <div><h3>Lavorate anche lontano da voi?</h3><p>Sì. Lavoriamo a distanza: ci sentiamo al telefono e ci mandi il materiale per email o WhatsApp.</p></div>
+        <div><h3>Come si paga?</h3><p>Metà come acconto quando confermi, l'altra metà quando il sito è online. IVA non applicata (regime forfettario).</p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="richiesta">
     <div class="wrap">
-      <div class="head"><div><span class="mono">Richiesta</span><h2>Chiedi il preventivo o la chiamata.</h2></div><p>Gratis e senza impegno. Ti rispondiamo noi, di persona.</p></div>
+      <div class="head"><div><span class="mono">Richiesta</span><h2>Chiedi il preventivo o la chiamata.</h2></div><p>Gratis e senza impegno. Ti rispondiamo entro 24 ore, noi, di persona.</p></div>
 
       <div class="done" id="grazie" hidden tabindex="-1">
         <span class="status s-live">Richiesta inviata</span>
         <h2>Grazie, ci è arrivata.</h2>
-        <p id="grazie-testo">Ti rispondiamo all'email o al telefono che ci hai lasciato.</p>
+        <p id="grazie-testo">Ti rispondiamo entro 24 ore all'email o al telefono che ci hai lasciato.</p>
         <div class="actions" style="margin-top:6px"><a class="btn" href="./">Guarda gli altri lavori</a></div>
       </div>
 
@@ -380,7 +409,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
           <div class="choice" style="margin-top:8px">
             <label><input type="radio" name="pacchetto" value="prenotazioni" checked><b>Sito con prenotazioni</b><span>1.190 €</span></label>
             <label><input type="radio" name="pacchetto" value="vetrina"><b>Sito vetrina</b><span>790 €</span></label>
-            <label><input type="radio" name="pacchetto" value="consulenza"><b>Prima parliamone</b><span>chiamata di 15 minuti</span></label>
+            <label><input type="radio" name="pacchetto" value="consulenza"><b>Prima parliamone</b><span>chiamata gratuita di 15 minuti</span></label>
           </div>
         </fieldset>
         <div class="two-col">
@@ -393,25 +422,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
         </div>
         <div class="field"><label for="f-citta">Città <span class="opt">(facoltativo)</span></label><input type="text" id="f-citta" name="citta" autocomplete="address-level2" maxlength="60"></div>
 
-        <label class="check" for="f-chiamata"><input type="checkbox" id="f-chiamata"><span>Voglio la chiamata gratuita di 15 minuti, la sera</span></label>
-        <div class="call" id="chiamata" hidden>
-          <div class="field"><label for="f-giorno">Che giorno?</label><select id="f-giorno"></select></div>
-          <fieldset class="field" style="border:0;margin:0;padding:0"><legend>A che ora?</legend>
-            <div class="slots" style="margin-top:8px">
-              <label><input type="radio" name="ora" value="20:30" checked>20:30</label>
-              <label><input type="radio" name="ora" value="20:45">20:45</label>
-              <label><input type="radio" name="ora" value="21:00">21:00</label>
-              <label><input type="radio" name="ora" value="21:15">21:15</label>
-            </div>
-          </fieldset>
-          <p class="hint" style="margin:0;font-size:13px;color:var(--steel)">Ti confermiamo noi l'orario con un messaggio. Per la chiamata serve il telefono.</p>
-        </div>
-
+        <label class="check" for="f-chiamata"><input type="checkbox" id="f-chiamata"><span>Richiedi una chiamata gratuita di 15 minuti: l'orario lo fissiamo insieme</span></label>
+        <p class="hint" id="chiamata" hidden style="margin:-6px 0 0;font-size:13px;color:var(--steel)">Ti chiamiamo noi per fissare l'orario della chiamata. Serve il telefono.</p>
         <div class="field">
           <label for="f-msg">Qualcosa da dirci <span class="opt">(facoltativo)</span></label>
           <textarea id="f-msg" name="messaggio" maxlength="2000" style="min-height:110px" placeholder="Per esempio il link del sito o della pagina Instagram che avete adesso."></textarea>
         </div>
         <label class="check" for="f-privacy"><input type="checkbox" id="f-privacy" required><span>Ho letto l'<a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a> e accetto che usiate questi dati per rispondermi.</span></label>
+        <div id="ts-box"></div>
         <p class="err" id="f-err" role="alert"></p>
         <button class="btn" type="submit" id="f-invia">Invia la richiesta</button>
       </form>
@@ -420,7 +438,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   </section>
 </main>
 
-<div class="sticky-cta" id="sticky"><a class="btn" href="#richiesta" data-pacchetto="prenotazioni">Preventivo</a><a class="ig" href="#richiesta" data-pacchetto="consulenza" style="justify-content:center">Chiamata 15 min</a></div>
+<div class="sticky-cta" id="sticky"><a class="btn" href="#richiesta" data-pacchetto="prenotazioni">Preventivo</a><a class="ig" href="demo/trattoria/" target="_blank" rel="noopener" style="justify-content:center">Prova la demo</a></div>
 
 <div class="consent" id="consenso" hidden role="dialog" aria-labelledby="consenso-t">
   <p id="consenso-t"><b style="color:var(--ice)">Cookie di Google Ads.</b> Se accetti, Google ci dice quante richieste arrivano dai nostri annunci. Se rifiuti, il sito funziona uguale. Dettagli nella <a href="privacy.html" style="color:var(--glow)">privacy</a>.</p>
@@ -436,14 +454,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   var BACKUP_EMAIL_URL = 'https://formsubmit.co/ajax/info@lmsoftique.it';
   var ADS_ID = '';            // es. AW-123456789: vuoto = nessun tag di Google caricato
   var ADS_CONVERSION = '';    // es. AW-123456789/AbCdEf: etichetta della conversione "Richiesta dal sito"
+  var TURNSTILE_SITEKEY = ''; // chiave pubblica di Cloudflare Turnstile: vuota = verifica non caricata
 
   var aperto = Date.now();
   var q = new URLSearchParams(location.search);
   var store = {get:function(k){try{return sessionStorage.getItem(k)}catch(e){return null}}, set:function(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
-  // da quale annuncio arriva la visita: solo per sapere quali richieste vengono da Google Ads
-  if (q.get('gclid')) store.set('lms_gclid', q.get('gclid'));
-  if (q.get('utm_campaign')) store.set('lms_camp', q.get('utm_campaign'));
-  if (q.get('utm_source')) store.set('lms_src', q.get('utm_source'));
+  // provenienza: parametri UTM dell'annuncio (uguali per tutti i visitatori) e tipo di sito da cui si arriva.
+  // Il gclid resta solo in memoria nella pagina e parte con la richiesta SOLO se il visitatore accetta i cookie di Google Ads.
+  ['utm_source','utm_medium','utm_campaign'].forEach(function(k){ if (q.get(k)) store.set('lms_' + k, q.get(k).slice(0, 80)); });
+  var gclid = q.get('gclid') || null;
+  if (!store.get('lms_provenienza')) {
+    var r = document.referrer || '';
+    store.set('lms_provenienza', !r ? 'sconosciuta' : /^https?:\/\/(www\.)?google\./.test(r) ? 'organico' : /lmsoftique\.it/.test(r) ? 'sconosciuta' : 'altro');
+  }
 
   // ---- consenso ai cookie pubblicitari: senza "Accetta" Google non viene caricato ----
   var consentKey = 'lms_consenso_ads';
@@ -471,6 +494,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   document.getElementById('c-riapri').onclick = function(e){e.preventDefault(); if (ADS_ID) box.hidden = false; else alertNoCookies();};
   function alertNoCookies(){var p=document.getElementById('consenso-t'); p.textContent='Al momento questa pagina non usa cookie.'; document.querySelector('#consenso .row').hidden=true; box.hidden=false; setTimeout(function(){box.hidden=true},3000);}
 
+  // ---- verifica anti-robot (Cloudflare Turnstile), solo se configurata ----
+  if (TURNSTILE_SITEKEY) {
+    window.lmsTurnstileOk = function(t){ window.lmsTurnstileToken = t; };
+    window.lmsTurnstileLoad = function(){ turnstile.render('#ts-box', { sitekey: TURNSTILE_SITEKEY, theme: 'dark', language: 'it', callback: lmsTurnstileOk, 'expired-callback': function(){ window.lmsTurnstileToken = null; } }); };
+    var ts = document.createElement('script'); ts.async = true; ts.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=lmsTurnstileLoad&render=explicit';
+    document.head.appendChild(ts);
+  }
+
   // ---- pulsanti che scelgono il pacchetto ----
   var form = document.getElementById('modulo');
   [].forEach.call(document.querySelectorAll('[data-pacchetto]'), function(a){
@@ -482,18 +513,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
     });
   });
 
-  // ---- giorni della chiamata: prossimi 14, a partire da domani se è già sera ----
-  var sel = document.getElementById('f-giorno');
-  var nomi = ['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
-  var now = new Date();
-  var start = (now.getHours() > 20 || (now.getHours() === 20 && now.getMinutes() > 0)) ? 1 : 0;
-  for (var i = start; i < start + 14; i++) {
-    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
-    var iso = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-    var o = document.createElement('option'); o.value = iso;
-    o.textContent = (i === 0 ? 'oggi, ' : i === 1 ? 'domani, ' : '') + nomi[d.getDay()] + ' ' + d.getDate() + '/' + (d.getMonth()+1);
-    sel.appendChild(o);
-  }
   var chk = document.getElementById('f-chiamata');
   function syncCall(){
     var cons = form.querySelector('input[name=pacchetto]:checked').value === 'consulenza';
@@ -506,7 +525,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 
   // ---- invio ----
   function uuid(){ if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); return 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2); }
-  var leadKey = uuid();
+  var leadKey = uuid(); // uguale per i nuovi tentativi dello stesso invio; nuovo dopo un invio riuscito
   var sending = false;
   form.addEventListener('submit', function(e){
     e.preventDefault();
@@ -525,10 +544,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
       nome: document.getElementById('f-nome').value, attivita: document.getElementById('f-locale').value,
       email: document.getElementById('f-email').value, telefono: tel.value, citta: document.getElementById('f-citta').value,
       messaggio: document.getElementById('f-msg').value, privacy: true,
-      consulenza: chk.checked ? { giorno: sel.value, ora: form.querySelector('input[name=ora]:checked').value } : null,
-      gclid: store.get('lms_gclid'), campagna: store.get('lms_camp'),
-      sorgente: store.get('lms_gclid') || store.get('lms_src') === 'google' ? 'google-ads' : 'diretto'
+      consulenza: chk.checked,
+      utm_source: store.get('lms_utm_source'), utm_medium: store.get('lms_utm_medium'), utm_campaign: store.get('lms_utm_campaign'),
+      provenienza: store.get('lms_provenienza'),
+      consenso_ads: readConsent() === 'si' && adsLoaded,
+      gclid: (readConsent() === 'si' && adsLoaded) ? gclid : null,
+      turnstile: window.lmsTurnstileToken || null
     };
+    if (TURNSTILE_SITEKEY && !data.turnstile){ err.textContent = 'Attendi un attimo la verifica anti-robot e riprova.'; return; }
     sending = true;
     var btn = document.getElementById('f-invia'); btn.disabled = true; btn.textContent = 'Invio…';
 
@@ -540,13 +563,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
         try {
           fetch(BACKUP_EMAIL_URL, { method: 'POST', headers: {'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify({
             _subject: 'Richiesta pagina ristoranti: ' + data.attivita, _template: 'table',
-            Pacchetto: data.pacchetto, Nome: data.nome, Locale: data.attivita, Email: data.email, Telefono: data.telefono, Citta: data.citta,
-            Chiamata: data.consulenza ? (data.consulenza.giorno + ' ' + data.consulenza.ora) : 'no', Messaggio: data.messaggio, Fonte: data.sorgente, Codice: leadKey }) });
+            _autoresponse: 'Ciao ' + data.nome + ', abbiamo ricevuto la tua richiesta per ' + data.attivita + '. Ti rispondiamo entro 24 ore, noi, di persona. Questa è una conferma automatica: non serve rispondere. LMSoftique · lmsoftique.it',
+            email: data.email, Pacchetto: data.pacchetto, Nome: data.nome, Locale: data.attivita, Telefono: data.telefono, Citta: data.citta,
+            Chiamata: data.consulenza ? 'sì, da fissare' : 'no', Messaggio: data.messaggio, Codice: data.lead_key }) });
         } catch (x) {}
         // conversione Google Ads: solo con il consenso, una sola volta per richiesta (transaction_id)
-        if (adsLoaded && ADS_CONVERSION && window.gtag) gtag('event', 'conversion', { send_to: ADS_CONVERSION, transaction_id: leadKey });
+        if (res.j.nuovo === true && adsLoaded && ADS_CONVERSION && window.gtag) gtag('event', 'conversion', { send_to: ADS_CONVERSION, transaction_id: data.lead_key });
+        leadKey = uuid(); sending = false; btn.disabled = false; btn.textContent = 'Invia la richiesta';
         form.hidden = true; document.querySelector('#richiesta .alt').hidden = true;
-        if (data.consulenza) document.getElementById('grazie-testo').textContent = 'Ti scriviamo per confermare la chiamata di ' + sel.options[sel.selectedIndex].text + ' alle ' + data.consulenza.ora + '.';
+        if (data.consulenza) document.getElementById('grazie-testo').textContent = 'Ti chiamiamo noi per fissare l\'orario della chiamata di 15 minuti.';
         var g = document.getElementById('grazie'); g.hidden = false; g.focus();
         document.getElementById('sticky').hidden = true;
       })
