@@ -452,8 +452,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   // ---- impostazioni (da completare prima della campagna) ----
   var LEAD_URL = 'https://lm-centro.lmsoftique.workers.dev/api/lead';
   var BACKUP_EMAIL_URL = 'https://formsubmit.co/ajax/info@lmsoftique.it';
-  var ADS_ID = '';            // es. AW-123456789: vuoto = nessun tag di Google caricato
-  var ADS_CONVERSION = '';    // es. AW-123456789/AbCdEf: etichetta della conversione "Richiesta dal sito"
+  var ADS_ID = 'AW-18616659732'; // tag di Google Ads: si carica solo dopo "Accetta"
+  var ADS_CONVERSION = 'AW-18616659732/_Rb9CK_vi8YdEJTejq1F'; // conversione "Richiesta dal sito (ristoranti)"
   var TURNSTILE_SITEKEY = ''; // chiave pubblica di Cloudflare Turnstile: vuota = verifica non caricata
 
   var aperto = Date.now();
@@ -563,8 +563,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
         try {
           fetch(BACKUP_EMAIL_URL, { method: 'POST', headers: {'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify({
             _subject: 'Richiesta pagina ristoranti: ' + data.attivita, _template: 'table',
-            _autoresponse: 'Ciao ' + data.nome + ', abbiamo ricevuto la tua richiesta per ' + data.attivita + '. Ti rispondiamo entro 24 ore, noi, di persona. Questa è una conferma automatica: non serve rispondere. LMSoftique · lmsoftique.it',
-            email: data.email, Pacchetto: data.pacchetto, Nome: data.nome, Locale: data.attivita, Telefono: data.telefono, Citta: data.citta,
+            Email: data.email, Pacchetto: data.pacchetto, Nome: data.nome, Locale: data.attivita, Telefono: data.telefono, Citta: data.citta,
             Chiamata: data.consulenza ? 'sì, da fissare' : 'no', Messaggio: data.messaggio, Codice: data.lead_key }) });
         } catch (x) {}
         // conversione Google Ads: solo con il consenso, una sola volta per richiesta (transaction_id)
