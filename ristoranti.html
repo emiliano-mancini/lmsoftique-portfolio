@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sito per ristoranti con prenotazioni · LMSoftique</title>
+<meta name="description" content="Il sito del tuo ristorante o pizzeria con menu, foto vere e prenotazione del tavolo dal telefono. 1.190 €, oppure 790 € il sito vetrina.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="media/logo-mark.jpg">
+<meta property="og:title" content="Sito per ristoranti con prenotazioni · LMSoftique">
+<meta property="og:description" content="Menu, foto vere e prenotazione del tavolo dal telefono. Prezzo fisso.">
+<meta property="og:image" content="https://lmsoftique.it/media/logo-full.jpg">
+<meta property="og:url" content="https://lmsoftique.it/ristoranti">
+<meta name="theme-color" content="#04060c">
+<link rel="canonical" href="https://lmsoftique.it/ristoranti">
+<link rel="preload" href="fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+
+/* Stessi font, colori e componenti di index.html */
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/unbounded-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/unbounded-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/unbounded-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/manrope-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/manrope-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/manrope-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/manrope-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --ink:#04060c;--panel:#0b1020;--line:#1a2340;--ice:#e9eef8;--steel:#8e99b3;--volt:#2a7bff;--glow:#7fd0ff;
+  --display:'Unbounded','Arial Black',system-ui,sans-serif;
+  --body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--ice);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+
+/* barra (come index) */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--ink) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:38px;height:38px;mix-blend-mode:screen}
+.brand b{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.02em}
+.bar nav{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.bar nav a{text-decoration:none;font-size:14px;color:var(--steel)}
+.bar nav a:hover{color:var(--ice)}
+@media (max-width:560px){.bar nav a:not(.cta){display:none}}
+.cta{color:var(--ice)!important;border:1px solid var(--volt);padding:7px 14px;border-radius:999px}
+
+/* intro (come index) */
+.intro{position:relative;padding-block:clamp(40px,8vw,96px) clamp(32px,6vw,64px);overflow:hidden}
+.intro::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;max-width:900px;max-height:900px;background:radial-gradient(closest-side,color-mix(in srgb,var(--volt) 35%,transparent),transparent 70%);pointer-events:none}
+.intro .wrap{position:relative}
+.intro h1{font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,6.2vw,4.4rem);line-height:1.04;letter-spacing:-.03em;margin:16px 0 20px;text-wrap:balance;max-width:16ch}
+.intro h1 em{font-style:normal;background:linear-gradient(90deg,var(--ice),var(--glow) 55%,var(--volt));-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p.lead{max-width:52ch;color:var(--steel);font-size:clamp(1.02rem,1.6vw,1.18rem);margin:0}
+
+/* pulsanti (come index) */
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:26px}
+.btn{display:inline-block;text-decoration:none;font:600 15px var(--body);color:var(--ink);background:var(--ice);border:0;border-radius:999px;padding:13px 20px;cursor:pointer}
+.btn:hover{background:var(--glow)}
+.ig{display:inline-flex;align-items:center;gap:12px;padding:12px 20px 12px 16px;border:1px solid var(--line);border-radius:999px;color:var(--ice);text-decoration:none;font:600 15px var(--body);background:var(--panel);transition:border-color .2s}
+.ig:hover{border-color:var(--volt)}.ig svg{color:var(--glow)}
+.alt{color:var(--steel);font-size:14px;margin:14px 0 0}
+.alt b{color:var(--ice);font-weight:600;user-select:all}
+
+/* sezioni (come index) */
+section.block{padding-block:clamp(36px,6vw,80px);border-top:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px 40px;flex-wrap:wrap;margin-bottom:clamp(20px,3.5vw,40px)}
+.head h2{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,3.6vw,2.4rem);letter-spacing:-.02em;line-height:1.1;margin:8px 0 0;text-wrap:balance}
+.head p{max-width:46ch;color:var(--steel);margin:0}
+
+/* listino */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,24px);align-items:start}
+.plans.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:960px){.plans{grid-template-columns:1fr}.plans.two{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.4vw,26px);display:flex;flex-direction:column;gap:14px;min-width:0}
+.card h3{font-family:var(--display);font-weight:600;font-size:1.2rem;letter-spacing:-.01em;margin:0;line-height:1.25}
+.card p{margin:0;color:var(--steel);font-size:15px}
+.price{font-family:var(--display);font-weight:800;font-size:clamp(2rem,6vw,2.6rem);letter-spacing:-.03em;line-height:1;color:var(--ice)}
+.price small{font-family:var(--body);font-weight:600;font-size:15px;letter-spacing:0;color:var(--steel);margin-right:6px}
+.price .per{font-family:var(--body);font-weight:600;font-size:15px;letter-spacing:0;color:var(--steel);margin-left:6px}
+.card.extra{border-style:dashed}
+.card.extra .price{font-size:clamp(1.6rem,5vw,2rem)}
+
+/* lavoro vero dentro la card */
+.example{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.example .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.example b{font-family:var(--display);font-weight:600;font-size:15px}
+.screen{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--ink)}
+.screen .top{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--line)}
+.screen .top i{width:7px;height:7px;border-radius:50%;background:var(--line);display:block}
+.screen .top span{flex:1;min-width:0;font-family:var(--mono);font-size:10.5px;color:var(--steel);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;padding-right:30px}
+.screen video{display:block;width:100%;max-width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--panel)}
+.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+.s-live{color:#4fe3a0}.s-wip{color:#ffc56b}
+.go{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:15px;border-bottom:1.5px solid var(--volt);padding-bottom:2px;align-self:flex-start}
+.go:hover{color:var(--glow)}
+
+/* blocchi di testo (condizioni) */
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+@media (max-width:820px){.terms{grid-template-columns:1fr}}
+.terms > div{background:var(--ink);padding:clamp(18px,2.4vw,26px);display:flex;flex-direction:column;gap:10px;min-width:0}
+.terms h3{font-family:var(--display);font-weight:600;font-size:1.05rem;margin:0}
+.terms ul{margin:0;padding-left:18px;color:var(--steel);font-size:15px;display:flex;flex-direction:column;gap:8px}
+.terms li strong{color:var(--ice);font-weight:600}
+.terms p{margin:0;color:var(--steel);font-size:15px}
+
+.manage{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(18px,3vw,32px);align-items:start}
+@media (max-width:820px){.manage{grid-template-columns:1fr}}
+.manage .card .price{font-size:clamp(2.4rem,8vw,3.2rem)}
+.yearly{font-size:15px;color:var(--steel);margin:0}
+.yearly strong{color:var(--ice)}
+
+.promo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;background:linear-gradient(120deg,color-mix(in srgb,var(--volt) 22%,var(--panel)),var(--panel) 70%);border:1px solid color-mix(in srgb,var(--volt) 45%,var(--line));border-radius:18px;padding:clamp(20px,3vw,32px)}
+.promo .price{font-size:clamp(2.2rem,7vw,3rem)}
+.promo p{margin:6px 0 0;color:var(--steel);max-width:52ch}
+
+.closing h2{font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,6vw,3.6rem);letter-spacing:-.035em;line-height:1.02;margin:10px 0 0;text-wrap:balance;max-width:18ch}
+.fine{color:var(--steel);font-size:14px;margin:clamp(18px,3vw,28px) 0 0;max-width:70ch}
+
+footer{border-top:1px solid var(--line);padding-block:26px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--steel);font-size:14px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+[hidden]{display:none!important}
+/* modulo */
+.form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);display:grid;gap:18px;max-width:720px}
+.field{display:grid;gap:8px;min-width:0}
+.field label,.field legend{font-weight:600;font-size:15px;color:var(--ice);padding:0}
+.field .hint{font-size:13px;line-height:1.5;color:var(--steel);margin:0}
+.opt{color:var(--steel);font-weight:500}
+.form input[type=text],.form input[type=email],.form input[type=tel],.form select,.form textarea{width:100%;font:16px/1.5 var(--body);color:var(--ice);background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;appearance:none;-webkit-appearance:none}
+.form select{background-image:linear-gradient(45deg,transparent 50%,var(--steel) 50%),linear-gradient(135deg,var(--steel) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+.form textarea{min-height:190px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--volt);box-shadow:0 0 0 3px color-mix(in srgb,var(--volt) 30%,transparent)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:620px){.two-col{grid-template-columns:1fr}}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--steel)}
+.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--volt);flex:none}
+.check a{color:var(--glow)}
+.form .btn{justify-self:start;font-size:16px;padding:14px 24px}
+.err{color:#ff8a80;font-size:14px;margin:0;min-height:1.2em}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{background:var(--panel);border:1px solid color-mix(in srgb,#4fe3a0 45%,var(--line));border-radius:18px;padding:clamp(20px,3vw,32px);max-width:720px;display:grid;gap:12px}
+.done h2{font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,4vw,2rem);margin:0;letter-spacing:-.02em}
+.done p{margin:0;color:var(--steel)}
+
+/* da index */
+.feature{display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+@media (max-width:900px){.feature{grid-template-columns:1fr}}
+.feature h3{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.03em;margin:10px 0 14px;line-height:1}
+.feature p{color:var(--steel);margin:0 0 18px;max-width:46ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tag{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--steel)}
+.phone{align-self:center;width:min(260px,70%);aspect-ratio:9/16;border-radius:30px;padding:8px;background:#000;border:1px solid var(--line);box-shadow:0 30px 70px -30px color-mix(in srgb,var(--volt) 70%,transparent)}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:23px;display:block;background:var(--panel)}
+/* pagina ristoranti */
+.feature .screen video{aspect-ratio:16/10}
+.s-dev{color:var(--glow)}.s-demo{color:#c9a7ff}
+.kind{display:grid;gap:clamp(28px,5vw,56px)}
+.kind h3.sub{font-family:var(--display);font-weight:600;font-size:1.05rem;margin:0 0 4px}
+.plans .card.best{border-color:color-mix(in srgb,var(--volt) 60%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,var(--volt) 14%,var(--panel)),var(--panel) 60%)}
+.badge{align-self:flex-start;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--glow);border-radius:999px;padding:4px 10px}
+.card ul{margin:0;padding-left:18px;color:var(--steel);font-size:15px;display:flex;flex-direction:column;gap:6px}
+.card ul li strong{color:var(--ice);font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,20px);counter-reset:s}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.steps > div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;counter-increment:s}
+.steps > div::before{content:"0" counter(s);font-family:var(--mono);font-size:12px;color:var(--glow);letter-spacing:.1em}
+.steps h3{font-family:var(--display);font-weight:600;font-size:1rem;margin:8px 0 6px}
+.steps p{margin:0;color:var(--steel);font-size:15px}
+.choice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border:0;margin:0;padding:0}
+@media (max-width:620px){.choice{grid-template-columns:1fr}}
+.choice label{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:var(--ink)}
+.choice label span{font-size:13px;color:var(--steel)}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice label:has(input:checked){border-color:var(--volt);box-shadow:0 0 0 3px color-mix(in srgb,var(--volt) 30%,transparent)}
+.choice label:has(input:focus-visible){outline:2px solid var(--glow);outline-offset:2px}
+.call{border:1px dashed var(--line);border-radius:14px;padding:14px;display:grid;gap:12px}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots label{border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:15px;background:var(--ink)}
+.slots input{position:absolute;opacity:0;pointer-events:none}
+.slots label:has(input:checked){border-color:var(--volt);color:var(--glow)}
+.slots label:has(input:focus-visible){outline:2px solid var(--glow);outline-offset:2px}
+.sticky-cta{display:none}
+@media (max-width:700px){.sticky-cta{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:8;gap:8px}
+ .sticky-cta a{flex:1;text-align:center}
+ body{padding-bottom:84px}}
+.consent{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;max-width:560px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:10px;box-shadow:0 20px 60px -20px #000}
+.consent p{margin:0;font-size:14px;color:var(--steel)}
+.consent .row{display:flex;gap:8px;flex-wrap:wrap}
+.consent button{flex:1;min-width:120px;font:600 15px var(--body);border-radius:999px;padding:11px 16px;cursor:pointer;border:1px solid var(--line);background:var(--ink);color:var(--ice)}
+.consent button.yes{background:var(--ice);color:var(--ink);border-color:var(--ice)}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="media/logo-mark.jpg" alt=""><b>LMSoftique</b></a>
+    <nav aria-label="Sezioni">
+      <a href="#lavori">Lavori</a>
+      <a href="#prezzi">Prezzi</a>
+      <a class="cta" href="#richiesta">Chiedi il preventivo</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap">
+      <span class="mono">Siti per ristoranti, pizzerie e locali</span>
+      <h1>Il sito del tuo locale, con le <em>prenotazioni</em>.</h1>
+      <p class="lead">Chi ti cerca dal telefono trova il menu, le foto vere del locale e un modulo per chiedere il tavolo. Tu ricevi la richiesta e confermi. Prezzo chiaro: 1.190 €, oppure 790 € se ti basta il sito vetrina.</p>
+      <div class="actions">
+        <a class="btn" href="#richiesta" data-pacchetto="prenotazioni">Chiedi il preventivo</a>
+        <a class="ig" href="#richiesta" data-pacchetto="consulenza">Chiamata gratuita di 15 minuti, la sera</a>
+      </div>
+      <p class="alt">Ti rispondiamo noi, di persona. Le chiamate le facciamo la sera, dalle 20:30.</p>
+    </div>
+  </section>
+
+  <section class="block" id="prezzi">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="mono">Prezzi</span><h2>Due sole scelte, prezzo fisso.</h2></div>
+        <p>Prezzi finali: IVA non applicata (regime forfettario). Metà del prezzo come acconto quando confermi, l'altra metà quando il sito è online.</p>
+      </div>
+      <div class="plans two">
+        <article class="card best">
+          <span class="badge">Consigliato</span>
+          <h3>Sito con prenotazioni</h3>
+          <div class="price">1.190 €</div>
+          <p>Il sito completo, con la richiesta di prenotazione del tavolo.</p>
+          <ul>
+            <li><strong>Modulo di prenotazione:</strong> giorno, ora, numero di persone e telefono del cliente. La richiesta ti arriva subito e la confermi tu.</li>
+            <li>Menu sempre leggibile dal telefono, con prezzi e allergeni se ce li dai.</li>
+            <li>Le foto vere del tuo locale e dei tuoi piatti.</li>
+            <li>Orari, mappa, telefono e WhatsApp a un tocco.</li>
+            <li>Pensato prima per il telefono, poi per il computer.</li>
+            <li>Pagina privacy e cookie del sito.</li>
+          </ul>
+          <a class="btn" href="#richiesta" data-pacchetto="prenotazioni" style="align-self:flex-start">Voglio questo</a>
+        </article>
+        <article class="card">
+          <h3>Sito vetrina</h3>
+          <div class="price">790 €</div>
+          <p>Il sito per presentare il locale e farti chiamare, senza prenotazioni online.</p>
+          <ul>
+            <li>Menu, foto vere, orari e mappa.</li>
+            <li>Telefono e WhatsApp a un tocco per prenotare.</li>
+            <li>Pensato prima per il telefono.</li>
+            <li>Pagina privacy e cookie del sito.</li>
+          </ul>
+          <a class="go" href="#richiesta" data-pacchetto="vetrina">Mi basta il vetrina →</a>
+        </article>
+      </div>
+
+      <div class="terms" style="margin-top:clamp(20px,3vw,32px)">
+        <div>
+          <h3>Compreso nel prezzo</h3>
+          <ul>
+            <li>Il sito fatto su misura per il tuo locale, non un modello uguale per tutti.</li>
+            <li><strong>Due giri di correzioni</strong> prima di andare online.</li>
+            <li>Messa online e collegamento al tuo dominio.</li>
+            <li>Ti spieghiamo come cambiare da solo menu e orari, se vuoi farlo tu.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Non compreso</h3>
+          <ul>
+            <li><strong>Il dominio</strong> (l'indirizzo del sito): lo intestiamo a te e lo paghi tu al fornitore, di solito pochi euro all'anno.</li>
+            <li>Servizio fotografico: usiamo le tue foto.</li>
+            <li>Ordini e pagamenti online, e collegamenti a piattaforme di prenotazione esterne.</li>
+            <li>Modifiche dopo la consegna: si fanno con la gestione da 29 € al mese (facoltativa) o si pagano a parte, con il prezzo detto prima.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="lavori">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="mono">Lavori</span><h2>Cosa abbiamo fatto, scritto chiaro.</h2></div>
+        <p>Separiamo i siti consegnati ai clienti, quelli ancora in lavorazione e le demo inventate da noi per mostrare cosa sappiamo fare.</p>
+      </div>
+      <div class="kind">
+        <div>
+          <h3 class="sub">Consegnati e online</h3>
+          <div class="feature" style="margin-top:14px">
+            <div class="screen">
+              <div class="top"><i></i><i></i><i></i><span>nonsolombra.eu</span></div>
+              <video src="media/nonsolombra.mp4" poster="media/nonsolombra.jpg" muted loop playsinline preload="metadata" aria-label="Il sito di Nonsolombra che scorre"></video>
+            </div>
+            <div>
+              <span class="status s-live">Consegnato · online</span>
+              <p style="margin-top:10px"><b style="color:var(--ice)">Nonsolombra</b>, tende da sole a Bra. Il cliente chiede il sopralluogo dal sito: è lo stesso tipo di richiesta della prenotazione di un tavolo.</p>
+              <a class="go" href="https://nonsolombra.eu/" target="_blank" rel="noopener">Visita il sito ↗</a>
+            </div>
+          </div>
+          <div class="feature" style="margin-top:clamp(24px,4vw,40px)">
+            <div class="screen">
+              <div class="top"><i></i><i></i><i></i><span>miosotisdronero.it</span></div>
+              <video src="media/miosotis.mp4" poster="media/miosotis.jpg" muted loop playsinline preload="metadata" aria-label="Il sito di Miosotis Fiori che scorre"></video>
+            </div>
+            <div>
+              <span class="status s-live">Consegnato · online</span>
+              <p style="margin-top:10px"><b style="color:var(--ice)">Miosotis Fiori</b>, fioraia a Dronero. Il cliente sceglie cosa vuole e il messaggio WhatsApp per l'ordine si scrive da solo.</p>
+              <a class="go" href="https://miosotisdronero.it/" target="_blank" rel="noopener">Visita il sito ↗</a>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 class="sub">In lavorazione</h3>
+          <div class="feature" style="margin-top:14px">
+            <div class="screen">
+              <div class="top"><i></i><i></i><i></i><span>ottocento · anteprima</span></div>
+              <video src="media/ottocento.mp4" poster="media/ottocento.jpg" muted loop playsinline preload="metadata" aria-label="Anteprima del sito Ottocento che scorre"></video>
+            </div>
+            <div>
+              <span class="status s-wip">In lavorazione · non ancora online</span>
+              <p style="margin-top:10px"><b style="color:var(--ice)">Ottocento</b>, wine bar: toni scuri, le bottiglie che scorrono e lo shop online.</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 class="sub">Demo inventata da noi</h3>
+          <div class="feature" style="margin-top:14px">
+            <div class="phone" style="justify-self:center"><video src="media/app-brace27.mp4" poster="media/app-brace27.jpg" muted loop playsinline preload="metadata" aria-label="La demo Brace 27 in uso"></video></div>
+            <div>
+              <span class="status s-demo">Demo · attività inventata</span>
+              <p style="margin-top:10px"><b style="color:var(--ice)">Brace 27</b>, hamburgeria che non esiste: menu con foto, orario di ritiro e punti fedeltà. Gli ordini sono simulati. Provala dal telefono.</p>
+              <a class="go" href="app/brace27/" target="_blank" rel="noopener">Prova la demo ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="head"><div><span class="mono">Come funziona</span><h2>Quattro passi, nessuna sorpresa.</h2></div></div>
+      <div class="steps">
+        <div><h3>Ci scrivi</h3><p>Compili il modulo qui sotto o prenoti la chiamata di 15 minuti, la sera.</p></div>
+        <div><h3>Ti richiamiamo</h3><p>Capiamo cosa ti serve e ti mandiamo il preventivo scritto, con il prezzo di questa pagina.</p></div>
+        <div><h3>Confermi</h3><p>Paghi metà come acconto e ci mandi foto, menu e orari.</p></div>
+        <div><h3>Online</h3><p>Rivedi il sito, facciamo le correzioni, va online e paghi l'altra metà.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="richiesta">
+    <div class="wrap">
+      <div class="head"><div><span class="mono">Richiesta</span><h2>Chiedi il preventivo o la chiamata.</h2></div><p>Gratis e senza impegno. Ti rispondiamo noi, di persona.</p></div>
+
+      <div class="done" id="grazie" hidden tabindex="-1">
+        <span class="status s-live">Richiesta inviata</span>
+        <h2>Grazie, ci è arrivata.</h2>
+        <p id="grazie-testo">Ti rispondiamo all'email o al telefono che ci hai lasciato.</p>
+        <div class="actions" style="margin-top:6px"><a class="btn" href="./">Guarda gli altri lavori</a></div>
+      </div>
+
+      <form class="form" id="modulo" novalidate>
+        <div class="hp" aria-hidden="true"><label for="f-hp">Non compilare</label><input type="text" id="f-hp" name="sito_web" tabindex="-1" autocomplete="off"></div>
+        <fieldset class="field" style="border:0;margin:0;padding:0">
+          <legend>Cosa ti interessa</legend>
+          <div class="choice" style="margin-top:8px">
+            <label><input type="radio" name="pacchetto" value="prenotazioni" checked><b>Sito con prenotazioni</b><span>1.190 €</span></label>
+            <label><input type="radio" name="pacchetto" value="vetrina"><b>Sito vetrina</b><span>790 €</span></label>
+            <label><input type="radio" name="pacchetto" value="consulenza"><b>Prima parliamone</b><span>chiamata di 15 minuti</span></label>
+          </div>
+        </fieldset>
+        <div class="two-col">
+          <div class="field"><label for="f-nome">Nome e cognome</label><input type="text" id="f-nome" name="nome" autocomplete="name" required maxlength="80"></div>
+          <div class="field"><label for="f-locale">Nome del locale</label><input type="text" id="f-locale" name="attivita" autocomplete="organization" required maxlength="80"></div>
+        </div>
+        <div class="two-col">
+          <div class="field"><label for="f-email">Email</label><input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" required maxlength="120"></div>
+          <div class="field"><label for="f-tel">Telefono <span class="opt" id="f-tel-opt">(facoltativo)</span></label><input type="tel" id="f-tel" name="telefono" autocomplete="tel" inputmode="tel" maxlength="30"></div>
+        </div>
+        <div class="field"><label for="f-citta">Città <span class="opt">(facoltativo)</span></label><input type="text" id="f-citta" name="citta" autocomplete="address-level2" maxlength="60"></div>
+
+        <label class="check" for="f-chiamata"><input type="checkbox" id="f-chiamata"><span>Voglio la chiamata gratuita di 15 minuti, la sera</span></label>
+        <div class="call" id="chiamata" hidden>
+          <div class="field"><label for="f-giorno">Che giorno?</label><select id="f-giorno"></select></div>
+          <fieldset class="field" style="border:0;margin:0;padding:0"><legend>A che ora?</legend>
+            <div class="slots" style="margin-top:8px">
+              <label><input type="radio" name="ora" value="20:30" checked>20:30</label>
+              <label><input type="radio" name="ora" value="20:45">20:45</label>
+              <label><input type="radio" name="ora" value="21:00">21:00</label>
+              <label><input type="radio" name="ora" value="21:15">21:15</label>
+            </div>
+          </fieldset>
+          <p class="hint" style="margin:0;font-size:13px;color:var(--steel)">Ti confermiamo noi l'orario con un messaggio. Per la chiamata serve il telefono.</p>
+        </div>
+
+        <div class="field">
+          <label for="f-msg">Qualcosa da dirci <span class="opt">(facoltativo)</span></label>
+          <textarea id="f-msg" name="messaggio" maxlength="2000" style="min-height:110px" placeholder="Per esempio il link del sito o della pagina Instagram che avete adesso."></textarea>
+        </div>
+        <label class="check" for="f-privacy"><input type="checkbox" id="f-privacy" required><span>Ho letto l'<a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a> e accetto che usiate questi dati per rispondermi.</span></label>
+        <p class="err" id="f-err" role="alert"></p>
+        <button class="btn" type="submit" id="f-invia">Invia la richiesta</button>
+      </form>
+      <p class="alt">Oppure scrivici a <b>info@lmsoftique.it</b></p>
+    </div>
+  </section>
+</main>
+
+<div class="sticky-cta" id="sticky"><a class="btn" href="#richiesta" data-pacchetto="prenotazioni">Preventivo</a><a class="ig" href="#richiesta" data-pacchetto="consulenza" style="justify-content:center">Chiamata 15 min</a></div>
+
+<div class="consent" id="consenso" hidden role="dialog" aria-labelledby="consenso-t">
+  <p id="consenso-t"><b style="color:var(--ice)">Cookie di Google Ads.</b> Se accetti, Google ci dice quante richieste arrivano dai nostri annunci. Se rifiuti, il sito funziona uguale. Dettagli nella <a href="privacy.html" style="color:var(--glow)">privacy</a>.</p>
+  <div class="row"><button type="button" id="c-no">Rifiuta</button><button type="button" id="c-si">Accetta</button></div>
+</div>
+
+<footer><div class="wrap"><span>LMSoftique di Emiliano Mancini · P.IVA 04234810044 · <a href="privacy.html" style="color:inherit">Privacy e cookie</a> · <a href="#" id="c-riapri" style="color:inherit">Preferenze cookie</a></span><span><a href="./" style="color:inherit">lmsoftique.it</a></span></div></footer>
+
+<script>
+(function(){
+  // ---- impostazioni (da completare prima della campagna) ----
+  var LEAD_URL = 'https://lm-centro.lmsoftique.workers.dev/api/lead';
+  var BACKUP_EMAIL_URL = 'https://formsubmit.co/ajax/info@lmsoftique.it';
+  var ADS_ID = '';            // es. AW-123456789: vuoto = nessun tag di Google caricato
+  var ADS_CONVERSION = '';    // es. AW-123456789/AbCdEf: etichetta della conversione "Richiesta dal sito"
+
+  var aperto = Date.now();
+  var q = new URLSearchParams(location.search);
+  var store = {get:function(k){try{return sessionStorage.getItem(k)}catch(e){return null}}, set:function(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+  // da quale annuncio arriva la visita: solo per sapere quali richieste vengono da Google Ads
+  if (q.get('gclid')) store.set('lms_gclid', q.get('gclid'));
+  if (q.get('utm_campaign')) store.set('lms_camp', q.get('utm_campaign'));
+  if (q.get('utm_source')) store.set('lms_src', q.get('utm_source'));
+
+  // ---- consenso ai cookie pubblicitari: senza "Accetta" Google non viene caricato ----
+  var consentKey = 'lms_consenso_ads';
+  function readConsent(){try{return localStorage.getItem(consentKey)}catch(e){return null}}
+  function saveConsent(v){try{localStorage.setItem(consentKey,v)}catch(e){}}
+  var box = document.getElementById('consenso');
+  var adsLoaded = false;
+  function loadAds(){
+    if (adsLoaded || !ADS_ID) return;
+    adsLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){dataLayer.push(arguments)};
+    gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'denied',analytics_storage:'denied'});
+    gtag('js', new Date());
+    gtag('config', ADS_ID);
+    var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ADS_ID);
+    document.head.appendChild(s);
+  }
+  if (ADS_ID) {
+    var c = readConsent();
+    if (c === 'si') loadAds(); else if (c !== 'no') box.hidden = false;
+  }
+  document.getElementById('c-si').onclick = function(){saveConsent('si'); box.hidden = true; loadAds();};
+  document.getElementById('c-no').onclick = function(){saveConsent('no'); box.hidden = true; if (adsLoaded) location.reload();};
+  document.getElementById('c-riapri').onclick = function(e){e.preventDefault(); if (ADS_ID) box.hidden = false; else alertNoCookies();};
+  function alertNoCookies(){var p=document.getElementById('consenso-t'); p.textContent='Al momento questa pagina non usa cookie.'; document.querySelector('#consenso .row').hidden=true; box.hidden=false; setTimeout(function(){box.hidden=true},3000);}
+
+  // ---- pulsanti che scelgono il pacchetto ----
+  var form = document.getElementById('modulo');
+  [].forEach.call(document.querySelectorAll('[data-pacchetto]'), function(a){
+    a.addEventListener('click', function(){
+      var v = a.getAttribute('data-pacchetto');
+      var r = form.querySelector('input[name=pacchetto][value="'+v+'"]'); if (r) r.checked = true;
+      syncCall();
+      setTimeout(function(){ document.getElementById('f-nome').focus({preventScroll:true}); }, 400);
+    });
+  });
+
+  // ---- giorni della chiamata: prossimi 14, a partire da domani se è già sera ----
+  var sel = document.getElementById('f-giorno');
+  var nomi = ['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
+  var now = new Date();
+  var start = (now.getHours() > 20 || (now.getHours() === 20 && now.getMinutes() > 0)) ? 1 : 0;
+  for (var i = start; i < start + 14; i++) {
+    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+    var iso = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    var o = document.createElement('option'); o.value = iso;
+    o.textContent = (i === 0 ? 'oggi, ' : i === 1 ? 'domani, ' : '') + nomi[d.getDay()] + ' ' + d.getDate() + '/' + (d.getMonth()+1);
+    sel.appendChild(o);
+  }
+  var chk = document.getElementById('f-chiamata');
+  function syncCall(){
+    var cons = form.querySelector('input[name=pacchetto]:checked').value === 'consulenza';
+    if (cons) chk.checked = true;
+    document.getElementById('chiamata').hidden = !chk.checked;
+    document.getElementById('f-tel-opt').textContent = chk.checked ? '(serve per la chiamata)' : '(facoltativo)';
+  }
+  chk.addEventListener('change', function(){ if (!chk.checked && form.querySelector('input[name=pacchetto]:checked').value === 'consulenza') form.querySelector('input[value=prenotazioni]').checked = true; syncCall(); });
+  [].forEach.call(form.querySelectorAll('input[name=pacchetto]'), function(r){ r.addEventListener('change', syncCall); });
+
+  // ---- invio ----
+  function uuid(){ if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); return 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2); }
+  var leadKey = uuid();
+  var sending = false;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (sending) return;
+    var err = document.getElementById('f-err'); err.textContent = '';
+    var need = {'f-nome':'Scrivi il tuo nome.','f-locale':'Scrivi il nome del locale.','f-email':"Scrivi un'email valida: ti rispondiamo lì."};
+    for (var id in need){ var el = document.getElementById(id); if (!el.checkValidity() || !el.value.trim()){ err.textContent = need[id]; el.focus(); return; } }
+    var tel = document.getElementById('f-tel');
+    if (chk.checked && tel.value.replace(/\D/g,'').length < 6){ err.textContent = 'Per la chiamata scrivi il tuo numero di telefono.'; tel.focus(); return; }
+    if (!document.getElementById('f-privacy').checked){ err.textContent = "Spunta l'accettazione della privacy per inviare."; document.getElementById('f-privacy').focus(); return; }
+
+    var data = {
+      lead_key: leadKey, aperto_ms: aperto, pagina: 'ristoranti',
+      sito_web: document.getElementById('f-hp').value,
+      pacchetto: form.querySelector('input[name=pacchetto]:checked').value,
+      nome: document.getElementById('f-nome').value, attivita: document.getElementById('f-locale').value,
+      email: document.getElementById('f-email').value, telefono: tel.value, citta: document.getElementById('f-citta').value,
+      messaggio: document.getElementById('f-msg').value, privacy: true,
+      consulenza: chk.checked ? { giorno: sel.value, ora: form.querySelector('input[name=ora]:checked').value } : null,
+      gclid: store.get('lms_gclid'), campagna: store.get('lms_camp'),
+      sorgente: store.get('lms_gclid') || store.get('lms_src') === 'google' ? 'google-ads' : 'diretto'
+    };
+    sending = true;
+    var btn = document.getElementById('f-invia'); btn.disabled = true; btn.textContent = 'Invio…';
+
+    fetch(LEAD_URL, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data) })
+      .then(function(r){ return r.json().then(function(j){ return {ok: r.ok, j: j}; }); })
+      .then(function(res){
+        if (!res.ok) throw new Error(res.j && res.j.error || 'errore');
+        // copia per email (riserva, se il Centro non risponde resta comunque traccia)
+        try {
+          fetch(BACKUP_EMAIL_URL, { method: 'POST', headers: {'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify({
+            _subject: 'Richiesta pagina ristoranti: ' + data.attivita, _template: 'table',
+            Pacchetto: data.pacchetto, Nome: data.nome, Locale: data.attivita, Email: data.email, Telefono: data.telefono, Citta: data.citta,
+            Chiamata: data.consulenza ? (data.consulenza.giorno + ' ' + data.consulenza.ora) : 'no', Messaggio: data.messaggio, Fonte: data.sorgente, Codice: leadKey }) });
+        } catch (x) {}
+        // conversione Google Ads: solo con il consenso, una sola volta per richiesta (transaction_id)
+        if (adsLoaded && ADS_CONVERSION && window.gtag) gtag('event', 'conversion', { send_to: ADS_CONVERSION, transaction_id: leadKey });
+        form.hidden = true; document.querySelector('#richiesta .alt').hidden = true;
+        if (data.consulenza) document.getElementById('grazie-testo').textContent = 'Ti scriviamo per confermare la chiamata di ' + sel.options[sel.selectedIndex].text + ' alle ' + data.consulenza.ora + '.';
+        var g = document.getElementById('grazie'); g.hidden = false; g.focus();
+        document.getElementById('sticky').hidden = true;
+      })
+      .catch(function(x){
+        err.textContent = (x && x.message && x.message !== 'errore' && x.message !== 'Failed to fetch') ? x.message : 'Non è partita. Riprova tra poco o scrivici a info@lmsoftique.it.';
+        sending = false; btn.disabled = false; btn.textContent = 'Invia la richiesta';
+      });
+  });
+  // la barra in basso sparisce quando il modulo è sullo schermo (non copre "Invia")
+  if ('IntersectionObserver' in window) {
+    var st = document.getElementById('sticky');
+    new IntersectionObserver(function(es){ es.forEach(function(e){ st.style.display = e.isIntersecting ? 'none' : ''; }); }, {threshold:0}).observe(document.getElementById('richiesta'));
+  }
+  // video delle anteprime: partono quando si vedono
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vids = [].slice.call(document.querySelectorAll('video'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ var v = e.target; if (e.isIntersecting){ var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); } else v.pause(); }); }, {threshold:.35});
+    vids.forEach(function(v){ io.observe(v); });
+  }
+})();
+</script>
+</body>
+
+</html>
