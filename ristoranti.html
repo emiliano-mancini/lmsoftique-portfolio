@@ -563,8 +563,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
         try {
           fetch(BACKUP_EMAIL_URL, { method: 'POST', headers: {'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify({
             _subject: 'Richiesta pagina ristoranti: ' + data.attivita, _template: 'table',
-            _autoresponse: 'Ciao ' + data.nome + ', abbiamo ricevuto la tua richiesta per ' + data.attivita + '. Ti rispondiamo entro 24 ore, noi, di persona. Questa è una conferma automatica: non serve rispondere. LMSoftique · lmsoftique.it',
-            email: data.email, Pacchetto: data.pacchetto, Nome: data.nome, Locale: data.attivita, Telefono: data.telefono, Citta: data.citta,
+            Email: data.email, Pacchetto: data.pacchetto, Nome: data.nome, Locale: data.attivita, Telefono: data.telefono, Citta: data.citta,
             Chiamata: data.consulenza ? 'sì, da fissare' : 'no', Messaggio: data.messaggio, Codice: data.lead_key }) });
         } catch (x) {}
         // conversione Google Ads: solo con il consenso, una sola volta per richiesta (transaction_id)
