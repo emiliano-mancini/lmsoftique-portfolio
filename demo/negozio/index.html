@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modello base negozio</title>
+<meta name="claude:search" content="Modello base di negozio d'abbigliamento online in stile minimal da grande catena di moda, con sito e app. Si sfogliano le categorie, si apre un prodotto, si sceglie la taglia e si aggiunge al carrello. Bianco e nero, logo enorme, foto grandi a tutto schermo, testi piccoli. Marchio e prodotti inventati, da sostituire con quelli del negozio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Didact+Gothic&display=swap" rel="stylesheet">
+<style>
+/* VOICE: freddo, essenziale, da grande catena di moda: quasi niente parole, tanto spazio.
+   IDEA: la vetrina di una boutique: un abito enorme, il nome del negozio sopra, tutto il resto sussurrato.
+   PICTURE: capi disegnati a tutta pagina su fondi tinta pietra (segnaposto per le foto vere del negozio).
+   COLOUR and TYPE: bianco, nero, grigio pietra; logo Didact Gothic sottilissimo e gigante, testi Inter 11-13px.
+   LAYOUT: logo enorme in alto a sinistra, menu a tre trattini, griglia di foto grandi tutte uguali; app con barra a sole icone. */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#fff;--ink:#000;--mute:#6b6b6b;--line:#000;--stone:#e9e8e6}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 12px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.up{text-transform:uppercase;letter-spacing:.02em}
+.logo{font-family:"Didact Gothic",Inter,sans-serif;font-weight:400;letter-spacing:-.03em;line-height:.8}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<style>
+.switch{position:fixed;right:14px;bottom:14px;z-index:60;display:flex;border:1px solid var(--line);background:var(--bg)}
+.switch a{padding:9px 14px;color:var(--ink);text-decoration:none;font-size:11px}
+.switch a[aria-current=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:600px){.switch{bottom:auto;top:8px;right:8px}.switch a{padding:6px 10px}}
+</style>
+<nav class="switch up" aria-label="Vista"><a href="#sito" id="swS">Sito</a><a href="#app" id="swA">App</a></nav>
+
+
+<!-- ============ SITO ============ -->
+<style>
+#site header{position:absolute;inset:0 0 auto 0;z-index:30;display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:28px;padding:18px max(3vw,16px);pointer-events:none;color:#111}
+#site header>*{pointer-events:auto}
+.burger{width:44px;height:44px;display:grid;place-content:center;gap:6px}
+.burger i{display:block;width:26px;height:1px;background:currentColor}
+#site .logo.big{font-size:clamp(44px,8.6vw,150px);margin-top:-4px}
+.tools{display:flex;gap:26px;align-items:center;padding-top:14px}
+.tools input{width:150px;border:0;border-bottom:1px solid currentColor;background:none;color:inherit;font:inherit;padding:4px 0;font-size:16px;text-transform:uppercase}
+.tools input::placeholder{color:inherit;opacity:.9;font-size:12px}
+.hero{height:max(100svh,calc(clamp(44px,8.6vw,150px)*1.62 + 640px));position:relative;overflow:hidden;background:#fff}
+.tri{position:absolute;inset:calc(clamp(44px,8.6vw,150px)*1.62 + 34px) 0 0 0;display:grid;grid-template-columns:2fr 1fr 1fr;gap:2px;background:#fff}.tri img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}@media(max-width:700px){.tri{grid-template-columns:1fr}.tri img+img{display:none}}
+.hero .cap{position:absolute;left:max(3vw,16px);bottom:34px;z-index:2;color:#111;display:grid;gap:10px}
+.hero .cap b{font-weight:400;font-size:13px}
+.hero .cap button{border-bottom:1px solid #111;justify-self:start;padding-bottom:2px}
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;gap:22px;flex-wrap:wrap;padding:14px max(3vw,16px);align-items:center;margin-top:40px}
+.bar .mini{font-size:20px;margin-right:18px}
+.bar select{border:0;background:none;font:inherit;text-transform:uppercase;font-size:12px;color:inherit;cursor:pointer}
+.bar button{padding:6px 0;border-bottom:1px solid transparent}
+.bar button[aria-pressed=true]{border-color:var(--ink)}
+.bar .count{margin-left:auto;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 4px;padding:0 0 80px}
+.card{text-align:left;display:grid;gap:8px;padding-bottom:22px}
+.ph{aspect-ratio:3/4;background:var(--stone);overflow:hidden;position:relative}
+.ph img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .8s ease}
+.card:hover .ph img{transform:scale(1.03)}
+.card{text-transform:none}.card .meta{display:flex;justify-content:space-between;gap:10px;padding:0 10px;font-size:14px}.card .meta span:last-child{font-size:13px}
+.badge{position:absolute;left:10px;top:10px;font-size:10px;letter-spacing:.04em;background:#fff;padding:3px 6px;text-transform:uppercase}
+.dots{display:flex;gap:5px;padding:0 10px}.dots i{width:9px;height:9px;border-radius:50%;border:1px solid rgba(0,0,0,.25)}
+.fav{position:absolute;right:6px;bottom:6px;width:40px;height:40px;display:grid;place-items:center}.fav svg{width:18px;height:18px;fill:none;stroke:#000;stroke-width:1.2}.fav[aria-pressed=true] svg{fill:#000}
+.card .meta span:last-child{white-space:nowrap}
+.empty{padding:40px max(3vw,16px);color:var(--mute)}
+.edit{display:grid;grid-template-columns:1fr 1fr;min-height:80vh;background:var(--stone)}.edit img{width:100%;height:100%;object-fit:cover;max-height:90vh}.edit div{align-self:end;padding:clamp(24px,5vw,72px);display:grid;gap:16px;max-width:520px}.edit h2{font-family:"Didact Gothic",Inter,sans-serif;font-weight:400;font-size:clamp(26px,3vw,40px);line-height:1.1}.edit button{justify-self:start;border-bottom:1px solid #000}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:56px max(3vw,16px);font-size:13px}.info h4{font-weight:500;margin-bottom:8px;font-size:12px}.info p{color:var(--mute)}
+@media(max-width:700px){.edit,.info{grid-template-columns:1fr}}
+#site footer{border-top:1px solid var(--line);padding:42px max(3vw,16px) 90px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+#site footer h4{font-weight:500;margin-bottom:10px}
+#site footer p{color:var(--mute)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.edit{display:grid;grid-template-columns:1fr 1fr;min-height:80vh;background:var(--stone)}.edit img{width:100%;height:100%;object-fit:cover;max-height:90vh}.edit div{align-self:end;padding:clamp(24px,5vw,72px);display:grid;gap:16px;max-width:520px}.edit h2{font-family:"Didact Gothic",Inter,sans-serif;font-weight:400;font-size:clamp(26px,3vw,40px);line-height:1.1}.edit button{justify-self:start;border-bottom:1px solid #000}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:56px max(3vw,16px);font-size:13px}.info h4{font-weight:500;margin-bottom:8px;font-size:12px}.info p{color:var(--mute)}
+@media(max-width:700px){.edit,.info{grid-template-columns:1fr}}
+#site footer{grid-template-columns:repeat(2,minmax(0,1fr))}.tools .s{display:none}}
+@media(max-width:600px){#site header{gap:10px;grid-template-columns:auto 1fr auto}.tools{gap:14px}.tools .lg{display:none}}
+</style>
+<div id="site">
+<header>
+  <button class="burger" aria-label="Apri il menu" data-open="menu"><i></i><i></i><i></i></button>
+  <div class="logo big" aria-label="Il tuo negozio">IL TUO NEGOZIO</div>
+  <div class="tools up">
+    <label class="s"><span class="up" style="position:absolute;left:-9999px">Cerca</span><input id="q" placeholder="Cerca" autocomplete="off"></label>
+    <button class="lg">Accedi</button>
+    <button data-open="cart">Carrello (<span class="cc">0</span>)</button>
+  </div>
+</header>
+<section class="hero" aria-label="Collezione in evidenza">
+  <div class="tri"><img src="img/trench.jpg" alt="" style="object-position:50% 22%"><img src="img/cappotto-uomo.jpg" alt=""><img src="img/abito.jpg" alt=""></div>
+  <div class="cap up"><b>Nuova collezione · Inverno</b><button data-cat="Donna">Scopri</button></div>
+</section>
+<div class="bar up" role="toolbar" aria-label="Categorie" id="cats"></div>
+<div class="grid" id="grid"></div>
+<section class="edit"><img src="img/hero-app.jpg" alt=""><div><p class="up">Cappotti uomo</p><h2>Lana, tagli puliti, colori che durano più di una stagione.</h2><button class="up" data-cat="Uomo">Vedi la collezione</button></div></section>
+<section class="info"><div><h4 class="up">Il negozio</h4><p>Via Esempio 1, 00000 Città<br>Lun–Sab 9:30–19:30</p></div><div><h4 class="up">Scrivici</h4><p>Su WhatsApp rispondiamo in giornata<br>+39 000 000 0000</p></div><div><h4 class="up">Spedizioni e resi</h4><p>Gratis sopra 50 €<br>Reso entro 30 giorni</p></div></section>
+<footer class="up">
+  <div><h4>Aiuto</h4><p>Spedizioni<br>Resi<br>Contatti</p></div>
+  <div><h4>Negozio</h4><p>Via Esempio 1<br>00000 Città</p></div>
+  <div><h4>Seguici</h4><p>Instagram<br>TikTok</p></div>
+  <div><h4>Il tuo negozio</h4><p>© 2026 · Modello base<br>Nome, prodotti e foto di esempio</p></div>
+</footer>
+</div>
+
+<!-- ============ APP ============ -->
+<style>
+#app{display:none;min-height:100svh;background:#f4f3f1;place-items:center;padding:24px 0}
+body.isapp #site{display:none}body.isapp #app{display:grid}
+.phone{width:min(390px,100vw);height:min(820px,100svh);background:var(--bg);position:relative;overflow:hidden;display:grid;grid-template-rows:auto auto 1fr auto;border-radius:38px;box-shadow:0 0 0 10px #111,0 30px 60px rgba(0,0,0,.25)}
+@media(max-width:600px){#app{padding:0}.phone{border-radius:0;box-shadow:none;height:100svh}}
+.atop{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:44px 12px 4px}
+.atop .logo{font-size:30px;text-align:center}
+.chips{display:flex;gap:18px;overflow-x:auto;padding:10px 16px 12px;scrollbar-width:none}
+.chips button{flex:none;padding:4px 0;border-bottom:1px solid transparent}
+.chips button[aria-pressed=true]{border-color:var(--ink)}
+.feed{overflow-y:auto;scrollbar-width:none}
+.feed .lead{aspect-ratio:3/4.4;background:var(--stone);position:relative}
+.feed .lead img{width:100%;height:100%;display:block;object-fit:cover}
+.feed .lead span{position:absolute;left:14px;bottom:14px;color:#111}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.agrid .card .meta{padding:0 8px;flex-direction:column;gap:0}
+.tab{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #e5e5e5;padding:8px 0 22px;background:var(--bg)}
+.tab button{height:44px;display:grid;place-items:center;position:relative}
+.tab svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.2}
+.tab button.on::after{content:"";position:absolute;bottom:2px;width:4px;height:4px;border-radius:50%;background:var(--ink)}
+.tab .dot{position:absolute;top:6px;right:calc(50% - 18px);font-size:9px;background:var(--ink);color:var(--bg);border-radius:9px;min-width:16px;height:16px;line-height:16px;text-align:center}
+.asearch{padding:0 16px 10px;display:none}.asearch.on{display:block}
+.asearch input{width:100%;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:16px;padding:8px 0}
+</style>
+<div id="app">
+ <div class="phone" id="phone">
+  <div class="atop"><button class="burger" aria-label="Apri il menu" data-open="menu" style="color:var(--ink)"><i></i><i></i><i></i></button><div class="logo">IL TUO NEGOZIO</div><span></span></div>
+  <div><div class="chips up" id="achips"></div><div class="asearch" id="asr"><input id="aq" placeholder="Cerca un prodotto" autocomplete="off"></div></div>
+  <div class="feed" id="feed"></div>
+  <nav class="tab" aria-label="Navigazione">
+    <button aria-label="Negozio" data-a="home" class="on"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5v-6h-6v6H4z"/></svg></button>
+    <button aria-label="Cerca" data-a="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+    <button aria-label="Carrello" data-open="cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="dot cc">0</span></button>
+    <button aria-label="Profilo" data-open="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-4 4-5.5 7.5-5.5s6.3 1.5 7.5 5.5"/></svg></button>
+  </nav>
+ </div>
+</div>
+
+<!-- ============ PANNELLI ============ -->
+<style>
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}
+.veil.on{opacity:1;pointer-events:auto}
+.panel{position:fixed;top:0;bottom:0;z-index:80;background:var(--bg);width:min(440px,100vw);padding:22px 28px 30px;overflow-y:auto;transition:transform .3s ease;display:flex;flex-direction:column;gap:22px}
+.panel.l{left:0;transform:translateX(-102%)}.panel.r{right:0;transform:translateX(102%)}
+.panel.on{transform:none}
+.ph-x{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.x{width:44px;height:44px;font-size:22px;font-weight:300}
+.mcats{display:flex;gap:20px;border-bottom:1px solid #e5e5e5;padding-bottom:10px}
+.mcats button[aria-pressed=true]{border-bottom:1px solid var(--ink)}
+.mlist{display:grid;gap:12px;font-size:13px}
+.mlist button{text-align:left;padding:4px 0}
+.line{display:grid;grid-template-columns:90px 1fr;gap:14px}
+.line .ph{aspect-ratio:3/4}
+.line .rm{color:var(--mute);text-decoration:underline;justify-self:start;margin-top:6px}
+.tot{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:14px}
+.tot div{display:flex;justify-content:space-between;font-size:13px}
+.cta{background:var(--ink);color:var(--bg);height:48px;width:100%}
+.cta:disabled{opacity:.35;cursor:default}
+.pd{position:fixed;inset:0;z-index:85;background:var(--bg);display:none;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);overflow-y:auto}
+.pd.on{display:grid}
+.pd .ph{aspect-ratio:auto;height:100svh;position:sticky;top:0}
+.pd .info{padding:90px 40px 40px;display:flex;flex-direction:column;gap:18px;max-width:440px}
+.pd h2{font-weight:400;font-size:15px}
+.sizes{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line)}
+.sizes button{height:44px;border-right:1px solid var(--line)}
+.sizes button:last-child{border-right:0}
+.sizes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pd .close{position:absolute;top:14px;right:14px;z-index:2}
+.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-80px);z-index:95;background:var(--ink);color:var(--bg);padding:12px 18px;transition:transform .3s}
+.toast.on{transform:translate(-50%,0)}
+body.isapp .pd{position:fixed}
+@media(max-width:760px){.pd #add{position:sticky;bottom:12px;z-index:3}.pd{grid-template-columns:1fr}.pd .ph{min-height:0;aspect-ratio:3/4}.pd .info{padding:22px 20px 40px}}
+</style>
+<div class="veil" id="veil"></div>
+<aside class="panel l up" id="menu" aria-label="Menu">
+  <div class="ph-x"><span class="logo" style="font-size:30px">IL TUO NEGOZIO</span><button class="x" data-close aria-label="Chiudi">×</button></div>
+  <div class="mcats" id="mcats"></div>
+  <div class="mlist" id="mlist"></div>
+</aside>
+<aside class="panel r up" id="cart" aria-label="Carrello">
+  <div class="ph-x"><b style="font-weight:500">Carrello</b><button class="x" data-close aria-label="Chiudi">×</button></div>
+  <div id="lines" style="display:grid;gap:18px"></div>
+  <div class="tot"><div><span>Totale</span><span id="tot">0,00 €</span></div><button class="cta up" id="pay">Procedi all'acquisto</button></div>
+</aside>
+<aside class="panel r up" id="profile" aria-label="Profilo">
+  <div class="ph-x"><b style="font-weight:500">Il mio account</b><button class="x" data-close aria-label="Chiudi">×</button></div>
+  <div class="mlist"><button>I miei ordini</button><button>Resi</button><button>Indirizzi</button><button>Impostazioni</button></div>
+  <button class="cta up" style="margin-top:auto">Accedi</button>
+</aside>
+<div class="pd" id="pd" role="dialog" aria-label="Prodotto">
+  <button class="x close" data-closepd aria-label="Chiudi">×</button>
+  <div class="ph" id="pdImg"></div>
+  <div class="info up">
+    <h2 id="pdName"></h2>
+    <div id="pdPrice" style="font-size:13px"></div>
+    <p id="pdDesc" style="text-transform:none;color:var(--mute);font-size:13px"></p>
+    <div class="dots" id="pdCol" style="padding:0"></div>
+    <div class="sizes" id="sizes"></div>
+    <button class="cta up" id="add">Aggiungi</button>
+    <p style="text-transform:none;color:var(--mute)">Spedizione gratuita sopra 50 €. Reso entro 30 giorni.</p>
+  </div>
+</div>
+<div class="toast up" id="toast" role="status"></div>
+
+<script>
+{
+const CATS={Donna:["Cappotti","Giacche","Maglieria","Camicie","Abiti"],Uomo:["Cappotti","Giacche","Maglieria","Camicie"],Accessori:["Borse","Scarpe"]};
+const P=[
+ ["Trench doppiopetto","Donna","Cappotti","trench",129],
+ ["Blazer oversize","Donna","Giacche","blazer",69.95],
+ ["Maglione a coste","Donna","Maglieria","maglione-ecru",45.95],
+ ["Camicia in popeline","Donna","Camicie","camicia",39.95],
+ ["Abito midi in maglia","Donna","Abiti","abito",59.95],
+ ["Cappotto in panno","Uomo","Cappotti","cappotto-uomo",179],
+ ["Giacca in pelle","Uomo","Giacche","giacca-pelle",199],
+ ["Maglione girocollo","Uomo","Maglieria","maglione-blu",49.95],
+ ["Camicia in denim","Uomo","Camicie","denim",39.95],
+ ["Borsa a spalla in pelle","Accessori","Borse","borsa",89.95],
+ ["Stivaletto chelsea","Accessori","Scarpe","stivaletti",99.95]
+].map((p,i)=>({id:i,name:p[0],cat:p[1],sub:p[2],img:p[3],price:p[4],t:p[2]=='Scarpe'?'shoe':p[2]=='Borse'?'bag':'x',nuovo:[0,2,5,9].includes(i),col:[['#c8ad84','#1a1a1a'],['#111','#6b6b6b'],['#efe9dc','#8a8478','#2a2f3a'],['#fff','#bcd0e6'],['#111','#5a1f24'],['#4b4f55','#1a1a1a'],['#4a3226'],['#1f2a44','#7a7a7a'],['#5b7391'],['#111','#7a4a2e'],['#3a2a20','#111']][i]}));
+const art=p=>`<img src="img/${p.img}.jpg" alt="${esc(p.name)}" loading="lazy">`;
+const eur=n=>n.toFixed(2).replace('.',',')+' €';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+let favs=[];try{favs=JSON.parse(localStorage.getItem('negozio-fav')||'[]')}catch(e){}
+let sort='',cat='Donna',sub=null,q='',cart=[],cur=null,size=null,mcat='Donna';
+try{cart=JSON.parse(localStorage.getItem('negozio-cart')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('negozio-cart',JSON.stringify(cart))}catch(e){}};
+const list=()=>{const l=P.filter(p=>q?p.name.toLowerCase().includes(q):(p.cat==cat&&(!sub||p.sub==sub)));return sort=='asc'?l.sort((a,b)=>a.price-b.price):sort=='desc'?l.sort((a,b)=>b.price-a.price):l};
+const card=p=>`<div class="card" role="button" tabindex="0" data-p="${p.id}"><div class="ph">${art(p)}${p.nuovo?'<span class="badge">Novità</span>':''}<button class="fav" data-fav="${p.id}" aria-label="Preferiti" aria-pressed="${favs.includes(p.id)}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div><div class="meta"><span>${esc(p.name)}</span><span>${eur(p.price)}</span></div><div class="dots">${p.col.map(c=>`<i style="background:${c}"></i>`).join('')}</div></div>`;
+
+
+function render(){
+  const items=list();
+  $('#cats').innerHTML=`<button class="burger" aria-label="Apri il menu" data-open="menu" style="width:32px"><i></i><i></i><i></i></button><span class="logo mini">IL TUO NEGOZIO</span>`+Object.keys(CATS).map(c=>`<button aria-pressed="${!q&&c==cat&&!sub}" data-cat="${c}">${c}</button>`).join('')+(sub?`<button aria-pressed="true" data-sub="">${sub} ×</button>`:'')+`<span class="count">${items.length} articoli</span><select id="sort" aria-label="Ordina"><option value="">Ordina</option><option value="asc" ${sort=='asc'?'selected':''}>Prezzo crescente</option><option value="desc" ${sort=='desc'?'selected':''}>Prezzo decrescente</option></select><button data-open="cart">Carrello (<span class="cc">${cart.reduce((a,l)=>a+l.n,0)}</span>)</button>`;
+  $('#grid').innerHTML=items.length?items.map(card).join(''):`<p class="empty up">Nessun risultato per "${esc(q)}"</p>`;
+  $('#achips').innerHTML=Object.keys(CATS).map(c=>`<button aria-pressed="${!q&&c==cat}" data-cat="${c}">${c}</button>`).join('');
+  
+  $('#feed').innerHTML=(q?'':`<div class="lead"><img src="img/${cat=='Uomo'?'hero-app':cat=='Accessori'?'borsa':'trench'}.jpg" alt=""><span class="up">${cat} · Nuova collezione</span></div>`)+`<div class="agrid">${items.map(card).join('')||`<p class="empty up">Nessun risultato</p>`}</div>`;
+  document.querySelectorAll('.cc').forEach(e=>e.textContent=cart.reduce((a,l)=>a+l.n,0));
+  $('#mcats').innerHTML=Object.keys(CATS).map(c=>`<button aria-pressed="${c==mcat}" data-mcat="${c}">${c}</button>`).join('');
+  $('#mlist').innerHTML=`<button data-cat="${mcat}">Vedi tutto</button>`+CATS[mcat].map(s=>`<button data-sub="${s}" data-of="${mcat}">${s}</button>`).join('');
+  $('#lines').innerHTML=cart.length?cart.map((l,i)=>{const p=P[l.id];return `<div class="line"><div class="ph">${art(p)}</div><div style="display:grid;align-content:start;gap:4px"><span>${esc(p.name)}</span><span style="color:var(--mute)">Taglia ${l.s} · Qtà ${l.n}</span><span>${eur(p.price*l.n)}</span><button class="rm" data-rm="${i}">Elimina</button></div></div>`}).join(''):'<p style="color:var(--mute)">Il carrello è vuoto</p>';
+  $('#tot').textContent=eur(cart.reduce((a,l)=>a+P[l.id].price*l.n,0));
+  $('#pay').disabled=!cart.length;
+}
+const open=id=>{closeAll();$('#'+id).classList.add('on');$('#veil').classList.add('on')};
+function closeAll(){document.querySelectorAll('.panel.on,#veil.on').forEach(e=>e.classList.remove('on'))}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+function showP(id){cur=P[id];size=null;$('#pdImg').innerHTML=art(cur);$('#pdName').textContent=cur.name;$('#pdPrice').textContent=eur(cur.price);
+  $('#pdCol').innerHTML=cur.col.map(c=>`<i style="background:${c};width:14px;height:14px"></i>`).join('');
+  $('#pdDesc').textContent=`${cur.sub} della collezione ${cur.cat.toLowerCase()}. Descrizione, composizione e cura del capo vanno qui.`;
+  const S=cur.t=='shoe'?['39','40','41','42','43']:cur.t=='bag'?['Unica']:['XS','S','M','L','XL'];
+  $('#sizes').style.gridTemplateColumns=`repeat(${S.length},1fr)`;
+  $('#sizes').innerHTML=S.map(s=>`<button aria-pressed="false" data-size="${s}">${s}</button>`).join('');
+  if(S.length==1)size=S[0],$('#sizes button').setAttribute('aria-pressed','true');
+  $('#pd').classList.add('on');$('#pd').scrollTop=0}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-close],#veil,.card');if(!t)return;
+  const d=t.dataset;
+  if(t.id=='veil'||'close' in d)return closeAll();
+  if('closepd' in d)return $('#pd').classList.remove('on');
+  if(d.open)return open(d.open);
+  if(d.mcat){mcat=d.mcat;return render()}
+  if(d.cat){cat=d.cat;sub=null;q='';$('#q').value=$('#aq').value='';closeAll();render();if(!document.body.classList.contains('isapp'))$('#cats').scrollIntoView({behavior:'smooth'});return}
+  if('sub' in d){if(d.of)cat=d.of;sub=d.sub||null;q='';closeAll();render();if(!document.body.classList.contains('isapp'))$('#cats').scrollIntoView({behavior:'smooth'});return}
+  if(d.fav){const i=+d.fav;favs=favs.includes(i)?favs.filter(x=>x!=i):[...favs,i];try{localStorage.setItem('negozio-fav',JSON.stringify(favs))}catch(e){};toast(favs.includes(i)?'Aggiunto ai preferiti':'Tolto dai preferiti');return render()}
+  if(d.p)return showP(+d.p);
+  if(d.size){size=d.size;t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b==t));return}
+  if(t.id=='add'){if(!size)return toast('Seleziona una taglia');const l=cart.find(l=>l.id==cur.id&&l.s==size);l?l.n++:cart.push({id:cur.id,s:size,n:1});save();render();$('#pd').classList.remove('on');toast('Aggiunto al carrello');return}
+  if(d.rm){cart.splice(+d.rm,1);save();return render()}
+  if(t.id=='pay'){closeAll();toast('Qui si collega il pagamento del negozio');return}
+  if(d.a=='home'){q='';$('#aq').value='';$('#asr').classList.remove('on');$('#feed').scrollTop=0;return render()}
+  if(d.a=='search'){$('#asr').classList.toggle('on');$('#aq').focus();return}
+});
+const onQ=v=>{q=v.trim().toLowerCase();sub=null;render()};
+$('#q').addEventListener('input',e=>onQ(e.target.value));
+$('#aq').addEventListener('input',e=>onQ(e.target.value));
+document.addEventListener('change',e=>{if(e.target.id=='sort'){sort=e.target.value;render()}});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.classList.contains('card'))showP(+e.target.dataset.p);if(e.key=='Escape'){closeAll();$('#pd').classList.remove('on')}});
+function route(){const app=location.hash=='#app';document.body.classList.toggle('isapp',app);$('#swA').setAttribute('aria-current',app);$('#swS').setAttribute('aria-current',!app);window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();render();
+}
+</script>
+</body>
+</html>
