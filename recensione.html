@@ -4,31 +4,60 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lascia una recensione · LMSoftique</title>
-<meta name="description" content="Lascia una recensione a LMSoftique su Google.">
-<meta name="robots" content="noindex,follow">
+<meta name="description" content="Lascia una recensione a LMSoftique.">
+<meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="media/logo-mark.jpg">
 <meta name="theme-color" content="#04060c">
 <script>
-  /* Link per lasciare una recensione su Google.
-     Quando il profilo Google è verificato: Profilo → "Chiedi recensioni" → copia il link e incollalo qui.
-     Il QR stampato punta a questa pagina, quindi non va mai rifatto. */
+  /*
+    RECENSIONI VERIFICATE
+    Ogni cliente vero riceve un link personale: https://lmsoftique.it/recensione.html?c=CODICE
+    Qui sotto c'è solo l'impronta (SHA-256) di ogni codice, non il codice: chi legge la pagina non può ricavarlo.
+    Per aggiungere un cliente: Claude genera un codice nuovo e aggiunge una riga "impronta": "Nome attività".
+    Per bloccare un link: togli la sua riga.
+  */
+  var CLIENTI = {
+    "81e1cd26977b7ba3fd83d8709db2975b8a396ea34ae0e11e3b94858d9687f2a0": "Nonsolombra",
+    "95654562b60db21fc5ac8f3d08006bc6bc1789f7f3ec91e19336db2ff0a4f45f": "Miosotis"
+  };
+  /* Quando il profilo Google sarà verificato, chi apre la pagina SENZA link personale (es. dal QR) può essere mandato su Google. */
   var LINK_RECENSIONE_GOOGLE = '';
-  if (/^https:\/\//.test(LINK_RECENSIONE_GOOGLE)) location.replace(LINK_RECENSIONE_GOOGLE);
 </script>
 <style>
 @font-face{font-family:'Unbounded';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/unbounded-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:'Manrope';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/manrope-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Manrope';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/manrope-latin-600-normal.woff2) format('woff2')}
-:root{--ink:#04060c;--panel:#0b1020;--line:#1a2340;--ice:#e9eef8;--steel:#8e99b3;--volt:#2a7bff;--glow:#7fd0ff;
+:root{--ink:#04060c;--panel:#0b1020;--line:#1a2340;--ice:#e9eef8;--steel:#8e99b3;--volt:#2a7bff;--glow:#7fd0ff;--err:#ff8a8a;
   --display:'Unbounded','Arial Black',system-ui,sans-serif;--body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--ink);color:var(--ice);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
-main{max-width:520px;padding-block:40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));text-align:center}
+main{width:100%;max-width:560px;padding-block:40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{text-align:center}
 img.logo{width:72px;height:72px;mix-blend-mode:screen}
-h1{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,5vw,2rem);letter-spacing:-.02em;line-height:1.15;margin:16px 0 12px;text-wrap:balance}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,5vw,1.9rem);letter-spacing:-.02em;line-height:1.15;margin:16px 0 12px;text-wrap:balance}
 p{color:var(--steel);margin:0 0 18px}
-.btn{display:inline-block;font:600 15px var(--body);color:var(--ink);background:var(--ice);border-radius:999px;padding:13px 20px;text-decoration:none}
+.badge{display:inline-block;font:600 13px var(--body);color:var(--glow);border:1px solid var(--volt);border-radius:999px;padding:5px 12px;margin-bottom:6px}
+.btn{display:inline-block;font:600 16px var(--body);color:var(--ink);background:var(--ice);border:0;border-radius:999px;padding:14px 24px;text-decoration:none;cursor:pointer}
 .btn:hover{background:var(--glow)}
+.form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,28px);display:grid;gap:18px;margin-top:8px}
+.field{display:grid;gap:6px}
+label,.legend{font-weight:600;font-size:15px}
+.opt{color:var(--steel);font-weight:400}
+input[type=text],textarea{width:100%;font:16px/1.5 var(--body);color:var(--ice);background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;appearance:none;-webkit-appearance:none}
+textarea{min-height:150px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--volt);box-shadow:0 0 0 3px color-mix(in srgb,var(--volt) 30%,transparent)}
+fieldset{border:0;margin:0;padding:0}
+.stars{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{font-size:34px;line-height:1;color:#3a4566;cursor:pointer;padding:4px 2px;font-weight:400}
+.stars input:checked~label,.stars label:hover,.stars label:hover~label{color:#ffc56b}
+.stars input:focus-visible+label{outline:2px solid var(--glow);outline-offset:2px;border-radius:6px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;color:var(--steel)}
+.check input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--volt)}
+.check a{color:var(--glow)}
+.err{color:var(--err);margin:0;min-height:0;font-size:15px}
+.err:empty{display:none}
+.hp{position:absolute;left:-9999px}
 code{font-family:ui-monospace,Menlo,monospace;color:var(--ice);background:var(--panel);border:1px solid var(--volt);border-radius:999px;padding:8px 14px;display:inline-block;user-select:all}
 a.back{color:var(--steel);font-size:14px}
 :focus-visible{outline:2px solid var(--glow);outline-offset:3px}
@@ -36,25 +65,102 @@ a.back{color:var(--steel);font-size:14px}
 </head>
 <body>
 <main>
-  <img class="logo" src="media/logo-mark.jpg" alt="Logo LMSoftique">
-  <div id="vai" hidden>
-    <h1>Ti portiamo su Google…</h1>
-    <p>Se la pagina non si apre da sola, tocca il bottone.</p>
-    <a class="btn" id="vai-link" href="#">Lascia una recensione su Google</a>
+  <div class="top">
+    <img class="logo" src="media/logo-mark.jpg" alt="Logo LMSoftique" width="72" height="72">
   </div>
-  <div id="presto">
+
+  <!-- 1. Controllo del link in corso -->
+  <div id="attesa" class="top"><p>Un attimo…</p></div>
+
+  <!-- 2. Link personale valido: modulo -->
+  <div id="scrivi" hidden>
+    <div class="top">
+      <span class="badge">✓ Link personale per <span id="az-titolo"></span></span>
+      <h1>Com'è andata con LMSoftique?</h1>
+      <p>Due righe sincere bastano. La tua recensione comparirà sul nostro sito con la scritta "Cliente verificato".</p>
+    </div>
+    <form class="form" id="modulo" action="https://formsubmit.co/info@lmsoftique.it" method="POST" novalidate>
+      <input type="hidden" name="_subject" id="f-subject" value="Nuova recensione da lmsoftique.it">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://lmsoftique.it/recensione.html?inviata=1">
+      <input type="hidden" name="Attività (verificata)" id="f-az">
+      <input type="hidden" name="Codice link" id="f-codice">
+      <div class="hp" aria-hidden="true"><label for="f-hp">Non compilare</label><input type="text" id="f-hp" name="_honey" tabindex="-1" autocomplete="off"></div>
+
+      <fieldset class="field">
+        <legend class="legend">Quante stelle ci dai?</legend>
+        <div class="stars" id="f-stelle">
+          <input type="radio" id="s5" name="Stelle" value="5" required><label for="s5" title="5 stelle">★</label>
+          <input type="radio" id="s4" name="Stelle" value="4"><label for="s4" title="4 stelle">★</label>
+          <input type="radio" id="s3" name="Stelle" value="3"><label for="s3" title="3 stelle">★</label>
+          <input type="radio" id="s2" name="Stelle" value="2"><label for="s2" title="2 stelle">★</label>
+          <input type="radio" id="s1" name="Stelle" value="1"><label for="s1" title="1 stella">★</label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="f-testo">La tua recensione</label>
+        <textarea id="f-testo" name="Recensione" maxlength="800" required placeholder="Per esempio: com'è stato lavorare con noi, com'è venuto il sito, se lo consiglieresti."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="f-nome">Il tuo nome, come vuoi che compaia</label>
+        <input type="text" id="f-nome" name="Nome da pubblicare" autocomplete="name" maxlength="60" required placeholder="Es. Mario R.">
+      </div>
+
+      <label class="check" for="f-ok"><input type="checkbox" id="f-ok" name="Consenso alla pubblicazione" value="Sì" required><span>Accetto che LMSoftique pubblichi la mia recensione, con il nome che ho scritto e il nome della mia attività, sul sito lmsoftique.it.</span></label>
+      <label class="check" for="f-privacy"><input type="checkbox" id="f-privacy" name="Privacy" value="Letta" required><span>Ho letto l'<a href="privacy.html#recensioni" target="_blank" rel="noopener">informativa privacy</a>.</span></label>
+
+      <p class="err" id="f-err" role="alert"></p>
+      <button class="btn" type="submit">Invia la recensione</button>
+    </form>
+  </div>
+
+  <!-- 3. Inviata -->
+  <div id="grazie" class="top" hidden>
+    <h1>Grazie davvero!</h1>
+    <p>Abbiamo ricevuto la tua recensione. La pubblichiamo sul sito appena l'abbiamo collegata al tuo link personale.</p>
+  </div>
+
+  <!-- 4. Nessun link personale (o link non valido) -->
+  <div id="nolink" class="top" hidden>
     <h1>Grazie per volerci lasciare una recensione</h1>
-    <p>Il nostro profilo Google è in fase di attivazione. Torna su questa pagina tra qualche giorno: ti porterà direttamente al modulo di Google. Per qualsiasi cosa scrivici.</p>
+    <p>Su questo sito pubblichiamo solo recensioni di clienti verificati: per scriverne una usa il link personale che ti abbiamo mandato. Se non lo trovi più, scrivici e te lo rimandiamo.</p>
     <p><code>info@lmsoftique.it</code></p>
   </div>
-  <p style="margin-top:28px"><a class="back" href="./">← Torna a lmsoftique.it</a></p>
+
+  <p class="top" style="margin-top:28px"><a class="back" href="./">← Torna a lmsoftique.it</a></p>
 </main>
 <script>
-  if (/^https:\/\//.test(LINK_RECENSIONE_GOOGLE)) {
-    document.getElementById('vai-link').href = LINK_RECENSIONE_GOOGLE;
-    document.getElementById('vai').hidden = false;
-    document.getElementById('presto').hidden = true;
+(function(){
+  function show(id){['attesa','scrivi','grazie','nolink'].forEach(function(x){document.getElementById(x).hidden=(x!==id);});}
+  var q=new URLSearchParams(location.search);
+  if(q.has('inviata')){show('grazie');return;}
+  var codice=(q.get('c')||'').trim().toLowerCase();
+  function senzaLink(){
+    if(/^https:\/\//.test(LINK_RECENSIONE_GOOGLE)){location.replace(LINK_RECENSIONE_GOOGLE);return;}
+    show('nolink');
   }
+  if(!codice||!/^[a-z0-9]{6,32}$/.test(codice)||!(window.crypto&&crypto.subtle)){senzaLink();return;}
+  crypto.subtle.digest('SHA-256',new TextEncoder().encode(codice)).then(function(buf){
+    var hex=Array.prototype.map.call(new Uint8Array(buf),function(b){return ('0'+b.toString(16)).slice(-2);}).join('');
+    var az=CLIENTI[hex];
+    if(!az){senzaLink();return;}
+    document.getElementById('az-titolo').textContent=az;
+    document.getElementById('f-az').value=az;
+    document.getElementById('f-codice').value=codice;
+    document.getElementById('f-subject').value='Nuova recensione verificata: '+az;
+    show('scrivi');
+  },senzaLink);
+
+  var form=document.getElementById('modulo');
+  form.addEventListener('submit',function(e){
+    var err=document.getElementById('f-err');err.textContent='';
+    if(!form.querySelector('input[name="Stelle"]:checked')){e.preventDefault();err.textContent='Scegli quante stelle darci.';document.getElementById('s5').focus();return;}
+    var msg={'f-testo':'Scrivi due righe di recensione.','f-nome':'Scrivi il nome che vuoi far comparire.','f-ok':'Spunta il consenso alla pubblicazione per inviare.','f-privacy':"Spunta la lettura dell'informativa privacy per inviare."};
+    for(var id in msg){var el=document.getElementById(id);if(!el.checkValidity()||(el.type!=='checkbox'&&!el.value.trim())){e.preventDefault();err.textContent=msg[id];el.focus();return;}}
+  });
+})();
 </script>
 </body>
 </html>

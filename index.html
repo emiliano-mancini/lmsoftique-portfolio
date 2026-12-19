@@ -165,7 +165,8 @@ section.block{padding-block:clamp(40px,7vw,90px);border-top:1px solid var(--line
 .review figcaption b{color:var(--ice);font-weight:600}
 .review figcaption a{color:var(--glow);font-size:13px}
 .review-cta{margin-top:clamp(20px,3vw,32px)}
-.review-cta .btn{display:inline-block;text-decoration:none}
+.review-cta .review-note{margin:0;color:var(--steel);font-size:15px}
+.review .ver{color:var(--glow);font-size:13px;font-weight:600}
 /* servizi */
 .services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 @media (max-width:900px){.services{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -407,18 +408,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   <!--
     RECENSIONI
     La sezione resta nascosta finché la lista qui sotto è vuota.
-    Per aggiungere una recensione copiala da Google e aggiungi un elemento così:
-    {"nome":"Mario Rossi","azienda":"Nonsolombra","stelle":5,"testo":"…","data":"2026-11","fonte":"https://…link alla recensione su Google…"}
+    Le recensioni arrivano per email dal modulo recensione.html (link personale per ogni cliente, vedi CLIENTI lì dentro).
+    Si pubblicano solo quelle arrivate con un link personale valido e con il consenso spuntato, senza modificare il testo:
+    {"nome":"Mario R.","azienda":"Nonsolombra","stelle":5,"testo":"…","data":"2026-12","verificata":true}
+    Una recensione copiata da Google usa invece "fonte":"https://…link su Google…".
   -->
   <section class="block" id="recensioni" hidden>
     <div class="wrap">
       <div class="head">
         <div><span class="mono">Recensioni</span><h2>Cosa dicono i clienti</h2></div>
-        <p>Recensioni lasciate dai nostri clienti sul nostro profilo Google. Ogni recensione porta alla fonte originale.</p>
+        <p>Recensioni scritte dai nostri clienti con un link personale che mandiamo solo a chi ha lavorato con noi. Le pubblichiamo così come ce le scrivono, senza modificarle.</p>
       </div>
       <div class="reviews" id="lista-recensioni"></div>
       <div class="review-cta">
-        <a class="btn" href="recensione.html">Sei un nostro cliente? Lascia una recensione</a>
+        <p class="review-note">Hai lavorato con noi e non hai il link? Scrivici a info@lmsoftique.it e te lo mandiamo.</p>
       </div>
     </div>
   </section>
@@ -489,6 +492,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
         var q=document.createElement('blockquote');q.textContent='“'+r.testo+'”';
         var c=document.createElement('figcaption');var who=document.createElement('span');var b=document.createElement('b');b.textContent=r.nome;who.appendChild(b);if(r.azienda)who.appendChild(document.createTextNode(' · '+r.azienda));c.appendChild(who);
         if(r.fonte&&/^https:\/\//.test(r.fonte)){var a=document.createElement('a');a.href=r.fonte;a.target='_blank';a.rel='noopener';a.textContent='Leggi su Google ↗';c.appendChild(a);}
+        else if(r.verificata){var v=document.createElement('span');v.className='ver';v.textContent='✓ Cliente verificato';c.appendChild(v);}
         f.appendChild(st);f.appendChild(q);f.appendChild(c);box.appendChild(f);
       });
       document.getElementById('recensioni').hidden=false;
