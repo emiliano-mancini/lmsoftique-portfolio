@@ -208,6 +208,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
           <label for="f-tipo">Cosa ti serve</label>
           <select id="f-tipo" name="Cosa serve" required>
             <option value="">Scegli…</option>
+            <option value="Landing page (490 €)">Landing page · 490 €</option>
             <option value="Sito vetrina (790 €)">Sito vetrina · 790 €</option>
             <option value="Sito con prenotazioni o catalogo (1.190 €)">Sito con prenotazioni o catalogo · 1.190 €</option>
             <option value="E-commerce (da 1.690 €)">E-commerce · da 1.690 €</option>
@@ -236,7 +237,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   var q=new URLSearchParams(location.search);
   var form=document.getElementById('modulo');
   if(q.has('inviato')){document.getElementById('grazie').hidden=false;form.hidden=true;document.querySelector('.alt').hidden=true;return;}
-  var tipi={vetrina:0,prenotazioni:1,ecommerce:2,app:3,appsito:4};
+  var tipi={landing:0,vetrina:1,prenotazioni:2,ecommerce:3,app:4,appsito:4};
   var t=q.get('tipo'); var sel=document.getElementById('f-tipo');
   if(t&&tipi.hasOwnProperty(t)) sel.selectedIndex=tipi[t]+1;
   form.addEventListener('submit',function(e){
